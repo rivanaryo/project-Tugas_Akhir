@@ -28,8 +28,10 @@ import { useMasterdataListFilters } from '../../hooks/useMasterdataListFilters';
 import type { Warehouse } from '../types/warehouse.types';
 import { AddWarehouseDialog } from '../components/AddWarehouseDialog';
 import { EditWarehouseDialog } from '../components/EditWarehouseDialog';
+import { useCanWriteModule } from '../../../auth/rbac';
 
 export function ProductsTableSection() {
+  const canWrite = useCanWriteModule('masterdata');
   const { page, perPage, uiFilters, queryFilters, setPage, updateFilters, resetFilters } = useMasterdataListFilters();
   const [updatingWarehouseId] = useState<string | number | null>(null);
   const [deletingWarehouseId, setDeletingWarehouseId] = useState<string | number | null>(null);
@@ -115,7 +117,7 @@ export function ProductsTableSection() {
               </CardDescription>
             </div>
             <div className="flex items-center gap-2">
-              <AddWarehouseDialog onCreated={() => {}} />
+              {canWrite && <AddWarehouseDialog onCreated={() => {}} />}
             </div>
           </div>
       </CardHeader>
@@ -134,8 +136,8 @@ export function ProductsTableSection() {
             isLoading={isLoading}
             isError={isError}
             rowStartNumber={meta?.from ?? 1}
-            onEditWarehouse={handleEditWarehouse}
-            onDeleteWarehouse={handleDeleteWarehouse}
+            onEditWarehouse={canWrite ? handleEditWarehouse : undefined}
+            onDeleteWarehouse={canWrite ? handleDeleteWarehouse : undefined}
             updatingWarehouseId={updatingWarehouseId}
             deletingWarehouseId={deletingWarehouseId}
           />

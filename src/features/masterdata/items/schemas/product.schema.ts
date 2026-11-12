@@ -20,11 +20,17 @@ export const productSchema = z.object({
     })
     .optional(),
   is_active: z.boolean(),
+  length_cm: z.number().nullable().optional(),
+  width_cm: z.number().nullable().optional(),
+  height_cm: z.number().nullable().optional(),
+  weight_kg: z.number().nullable().optional(),
   created_at: z.string().optional(),
   updated_at: z.string().optional(),
 });
 
 export const productsArraySchema = z.array(productSchema);
+
+const optionalDimension = (max: number) => z.number().gt(0, 'Harus lebih dari 0').max(max).nullable().optional();
 
 export const createProductInputSchema = z.object({
   product_name: z
@@ -33,6 +39,10 @@ export const createProductInputSchema = z.object({
     .min(1, 'Product name is required')
     .max(120, 'Product name must be at most 120 characters'),
   is_active: z.boolean().default(true),
+  length_cm: optionalDimension(10000),
+  width_cm: optionalDimension(10000),
+  height_cm: optionalDimension(10000),
+  weight_kg: optionalDimension(100000),
 });
 
 export const updateProductInputSchema = createProductInputSchema;
@@ -56,6 +66,10 @@ const createdProductSchema = z.object({
     })
     .optional(),
   is_active: z.boolean().optional().default(true),
+  length_cm: z.number().nullable().optional(),
+  width_cm: z.number().nullable().optional(),
+  height_cm: z.number().nullable().optional(),
+  weight_kg: z.number().nullable().optional(),
   created_at: z.string().optional(),
   updated_at: z.string().optional(),
 });

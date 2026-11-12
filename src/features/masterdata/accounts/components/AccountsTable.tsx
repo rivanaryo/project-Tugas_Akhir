@@ -78,7 +78,7 @@ export function AccountsTable({
       {
         id: 'actions',
         header: () => <span className="block text-right">Aksi</span>,
-        cell: ({ row }) => (
+        cell: ({ row }) => (onEditAccount || onDeleteAccount) ? (
           <div className="flex justify-end gap-1">
             <Button
               type="button"
@@ -103,7 +103,7 @@ export function AccountsTable({
               <Trash2 className="h-4 w-4" />
             </Button>
           </div>
-        ),
+        ) : null,
       },
     ],
     [rowStartNumber, onEditAccount, onDeleteAccount, updatingAccountId, deletingAccountId]

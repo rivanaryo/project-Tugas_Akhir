@@ -30,8 +30,10 @@ import { useDeleteCategory } from '../hooks/useDeleteCategory';
 import { useMasterdataListFilters } from '../../hooks/useMasterdataListFilters';
 import { masterdataExportService } from '../../services/masterdataExportService';
 import type { Category } from '../types/category.types';
+import { useCanWriteModule } from '../../../auth/rbac';
 
 export function CategoriesTableSection() {
+  const canWrite = useCanWriteModule('masterdata');
   const { page, perPage, uiFilters, queryFilters, setPage, updateFilters, resetFilters } = useMasterdataListFilters();
   const [updatingCategoryId, setUpdatingCategoryId] = useState<string | number | null>(null);
   const [deletingCategoryId, setDeletingCategoryId] = useState<string | number | null>(null);
@@ -119,14 +121,18 @@ export function CategoriesTableSection() {
             </div>
 
             <div className="flex items-center gap-2">
-              <ExportButton
-                onExport={() => masterdataExportService.exportMasterdata('categories', { q: uiFilters.q })}
-                filename={`categories-${new Date().toISOString().split('T')[0]}.xlsx`}
-                disabled={isLoading || isFetching}
-                size="sm"
-                label="Export Excel"
-              />
-              <AddCategoryDialog onCreated={() => setPage(1)} />
+              {canWrite && (
+                <>
+                  <ExportButton
+                    onExport={() => masterdataExportService.exportMasterdata('categories', { q: uiFilters.q })}
+                    filename={`categories-${new Date().toISOString().split('T')[0]}.xlsx`}
+                    disabled={isLoading || isFetching}
+                    size="sm"
+                    label="Export Excel"
+                  />
+                  <AddCategoryDialog onCreated={() => setPage(1)} />
+                </>
+              )}
             </div>
           </div>
       </CardHeader>
@@ -145,8 +151,8 @@ export function CategoriesTableSection() {
             isLoading={isLoading}
             isError={isError}
             rowStartNumber={meta?.from ?? 1}
-            onEditCategory={handleEditCategory}
-            onDeleteCategory={handleDeleteCategory}
+            onEditCategory={canWrite ? handleEditCategory : undefined}
+            onDeleteCategory={canWrite ? handleDeleteCategory : undefined}
             updatingCategoryId={updatingCategoryId}
             deletingCategoryId={deletingCategoryId}
           />

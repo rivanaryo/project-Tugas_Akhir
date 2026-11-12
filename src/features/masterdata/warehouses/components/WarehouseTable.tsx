@@ -78,7 +78,7 @@ export function WarehousesTable({
       {
         id: 'actions',
         header: () => <span className="block text-right">Actions</span>,
-        cell: ({ row }) => (
+        cell: ({ row }) => (onEditWarehouse || onDeleteWarehouse) ? (
           <div className="flex justify-end gap-1">
             <Button
               type="button"
@@ -103,7 +103,7 @@ export function WarehousesTable({
               <Trash2 className="h-4 w-4" />
             </Button>
           </div>
-        ),
+        ) : null,
       },
     ],
     [rowStartNumber, onEditWarehouse, onDeleteWarehouse, updatingWarehouseId, deletingWarehouseId]

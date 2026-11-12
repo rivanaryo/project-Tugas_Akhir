@@ -30,8 +30,10 @@ import { useDeleteUnit } from '../hooks/useDeleteUnit';
 import { useMasterdataListFilters } from '../../hooks/useMasterdataListFilters';
 import { masterdataExportService } from '../../services/masterdataExportService';
 import type { Unit } from '../types/unit.types';
+import { useCanWriteModule } from '../../../auth/rbac';
 
 export function UnitsTableSection() {
+  const canWrite = useCanWriteModule('masterdata');
   const { page, perPage, uiFilters, queryFilters, setPage, updateFilters, resetFilters } = useMasterdataListFilters();
   const [updatingUnitId, setUpdatingUnitId] = useState<string | number | null>(null);
   const [deletingUnitId, setDeletingUnitId] = useState<string | number | null>(null);
@@ -119,14 +121,18 @@ export function UnitsTableSection() {
             </div>
 
             <div className="flex items-center gap-2">
-              <ExportButton
-                onExport={() => masterdataExportService.exportMasterdata('units', { q: uiFilters.q })}
-                filename={`units-${new Date().toISOString().split('T')[0]}.xlsx`}
-                disabled={isLoading || isFetching}
-                size="sm"
-                label="Export Excel"
-              />
-              <AddUnitDialog onCreated={() => setPage(1)} />
+              {canWrite && (
+                <>
+                  <ExportButton
+                    onExport={() => masterdataExportService.exportMasterdata('units', { q: uiFilters.q })}
+                    filename={`units-${new Date().toISOString().split('T')[0]}.xlsx`}
+                    disabled={isLoading || isFetching}
+                    size="sm"
+                    label="Export Excel"
+                  />
+                  <AddUnitDialog onCreated={() => setPage(1)} />
+                </>
+              )}
             </div>
           </div>
       </CardHeader>
@@ -145,8 +151,8 @@ export function UnitsTableSection() {
             isLoading={isLoading}
             isError={isError}
             rowStartNumber={meta?.from ?? 1}
-            onEditUnit={handleEditUnit}
-            onDeleteUnit={handleDeleteUnit}
+            onEditUnit={canWrite ? handleEditUnit : undefined}
+            onDeleteUnit={canWrite ? handleDeleteUnit : undefined}
             updatingUnitId={updatingUnitId}
             deletingUnitId={deletingUnitId}
           />

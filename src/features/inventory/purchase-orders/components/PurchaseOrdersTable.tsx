@@ -16,6 +16,7 @@ interface PurchaseOrdersTableProps {
   rowStartNumber: number;
   onDeletePurchaseOrder?: (purchaseOrder: PurchaseOrderHead) => void;
   deletingPurchaseOrderId?: string | number | null;
+  canWrite?: boolean;
 }
 
 const formatDate = (value: string) => {
@@ -41,6 +42,7 @@ export function PurchaseOrdersTable({
   rowStartNumber,
   onDeletePurchaseOrder,
   deletingPurchaseOrderId,
+  canWrite = true,
 }: PurchaseOrdersTableProps) {
   "use no memo";
 
@@ -132,28 +134,32 @@ export function PurchaseOrdersTable({
                   <Eye className="h-4 w-4 text-blue-400" />
                 </Link>
               </Button>
-              <Button asChild type="button" variant="ghost" size="sm" className="h-8 w-8 p-0">
-                <Link to={`/inventory/purchase-orders/${row.original.id}/edit`} aria-label={`Edit ${row.original.po_number}`}>
-                  <Pencil className="h-4 w-4" />
-                </Link>
-              </Button>
-              <Button
-                type="button"
-                variant="ghost"
-                size="sm"
-                className="h-8 w-8 p-0 text-rose-400 hover:bg-rose-500/10 hover:text-rose-300"
-                onClick={() => onDeletePurchaseOrder?.(row.original)}
-                disabled={isDeleting}
-                aria-label={`Delete ${row.original.po_number}`}
-              >
-                <Trash2 className="h-4 w-4" />
-              </Button>
+              {canWrite && (
+                <>
+                  <Button asChild type="button" variant="ghost" size="sm" className="h-8 w-8 p-0">
+                    <Link to={`/inventory/purchase-orders/${row.original.id}/edit`} aria-label={`Edit ${row.original.po_number}`}>
+                      <Pencil className="h-4 w-4" />
+                    </Link>
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    className="h-8 w-8 p-0 text-rose-400 hover:bg-rose-500/10 hover:text-rose-300"
+                    onClick={() => onDeletePurchaseOrder?.(row.original)}
+                    disabled={isDeleting}
+                    aria-label={`Delete ${row.original.po_number}`}
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </Button>
+                </>
+              )}
             </div>
           );
         },
       },
     ],
-    [rowStartNumber, onDeletePurchaseOrder, deletingPurchaseOrderId]
+    [rowStartNumber, onDeletePurchaseOrder, deletingPurchaseOrderId, canWrite]
   );
 
   const table = useReactTable({

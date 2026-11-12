@@ -30,8 +30,10 @@ import { useDeleteVendor } from '../hooks/useDeleteVendor';
 import { useMasterdataListFilters } from '../../hooks/useMasterdataListFilters';
 import { masterdataExportService } from '../../services/masterdataExportService';
 import type { Vendor } from '../types/vendor.types';
+import { useCanWriteModule } from '../../../auth/rbac';
 
 export function VendorsTableSection() {
+  const canWrite = useCanWriteModule('masterdata');
   const { page, perPage, uiFilters, queryFilters, setPage, updateFilters, resetFilters } = useMasterdataListFilters();
   const [updatingVendorId, setUpdatingVendorId] = useState<string | number | null>(null);
   const [deletingVendorId, setDeletingVendorId] = useState<string | number | null>(null);
@@ -119,14 +121,18 @@ export function VendorsTableSection() {
           </div>
 
           <div className="flex items-center gap-2">
-            <ExportButton
-              onExport={() => masterdataExportService.exportMasterdata('vendors', { q: uiFilters.q })}
-              filename={`vendors-${new Date().toISOString().split('T')[0]}.xlsx`}
-              disabled={isLoading || isFetching}
-              size="sm"
-              label="Export Excel"
-            />
-            <AddVendorDialog onCreated={() => setPage(1)} />
+            {canWrite && (
+              <>
+                <ExportButton
+                  onExport={() => masterdataExportService.exportMasterdata('vendors', { q: uiFilters.q })}
+                  filename={`vendors-${new Date().toISOString().split('T')[0]}.xlsx`}
+                  disabled={isLoading || isFetching}
+                  size="sm"
+                  label="Export Excel"
+                />
+                <AddVendorDialog onCreated={() => setPage(1)} />
+              </>
+            )}
           </div>
         </div>
       </CardHeader>
@@ -145,8 +151,8 @@ export function VendorsTableSection() {
             isLoading={isLoading}
             isError={isError}
             rowStartNumber={meta?.from ?? 1}
-            onEditVendor={handleEditVendor}
-            onDeleteVendor={handleDeleteVendor}
+            onEditVendor={canWrite ? handleEditVendor : undefined}
+            onDeleteVendor={canWrite ? handleDeleteVendor : undefined}
             updatingVendorId={updatingVendorId}
             deletingVendorId={deletingVendorId}
           />

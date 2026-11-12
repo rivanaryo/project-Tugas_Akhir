@@ -30,8 +30,10 @@ import { useDeleteAccount } from '../hooks/useDeleteAccount';
 import { useMasterdataListFilters } from '../../hooks/useMasterdataListFilters';
 import { masterdataExportService } from '../../services/masterdataExportService';
 import type { Account } from '../types/account.types';
+import { useCanWriteModule } from '../../../auth/rbac';
 
 export function AccountsTableSection() {
+  const canWrite = useCanWriteModule('masterdata');
   const { page, perPage, uiFilters, queryFilters, setPage, updateFilters, resetFilters } = useMasterdataListFilters();
   const [updatingAccountId, setUpdatingAccountId] = useState<string | number | null>(null);
   const [deletingAccountId, setDeletingAccountId] = useState<string | number | null>(null);
@@ -119,14 +121,18 @@ export function AccountsTableSection() {
           </div>
 
           <div className="flex items-center gap-2">
-            <ExportButton
-              onExport={() => masterdataExportService.exportMasterdata('accounts', { q: uiFilters.q })}
-              filename={`accounts-${new Date().toISOString().split('T')[0]}.xlsx`}
-              disabled={isLoading || isFetching}
-              size="sm"
-              label="Export Excel"
-            />
-            <AddAccountDialog onCreated={() => setPage(1)} />
+            {canWrite && (
+              <>
+                <ExportButton
+                  onExport={() => masterdataExportService.exportMasterdata('accounts', { q: uiFilters.q })}
+                  filename={`accounts-${new Date().toISOString().split('T')[0]}.xlsx`}
+                  disabled={isLoading || isFetching}
+                  size="sm"
+                  label="Export Excel"
+                />
+                <AddAccountDialog onCreated={() => setPage(1)} />
+              </>
+            )}
           </div>
         </div>
       </CardHeader>
@@ -145,8 +151,8 @@ export function AccountsTableSection() {
             isLoading={isLoading}
             isError={isError}
             rowStartNumber={meta?.from ?? 1}
-            onEditAccount={handleEditAccount}
-            onDeleteAccount={handleDeleteAccount}
+            onEditAccount={canWrite ? handleEditAccount : undefined}
+            onDeleteAccount={canWrite ? handleDeleteAccount : undefined}
             updatingAccountId={updatingAccountId}
             deletingAccountId={deletingAccountId}
           />

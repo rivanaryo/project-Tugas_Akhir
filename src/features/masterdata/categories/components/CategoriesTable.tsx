@@ -64,7 +64,7 @@ export function CategoriesTable({
       {
         id: 'actions',
         header: () => <span className="block text-right">Actions</span>,
-        cell: ({ row }) => (
+        cell: ({ row }) => (onEditCategory || onDeleteCategory) ? (
           <div className="flex justify-end gap-1">
             <Button
               type="button"
@@ -89,7 +89,7 @@ export function CategoriesTable({
               <Trash2 className="h-4 w-4" />
             </Button>
           </div>
-        ),
+        ) : null,
       },
     ],
     [rowStartNumber, onEditCategory, onDeleteCategory, updatingCategoryId, deletingCategoryId]

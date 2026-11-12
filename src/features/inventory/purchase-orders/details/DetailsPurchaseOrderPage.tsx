@@ -26,6 +26,7 @@ import { useDeletePurchaseOrder } from '../hooks/useDeletePurchaseOrder';
 import { usePurchaseOrder } from '../hooks/usePurchaseOrder';
 import { usePurchaseOrderItems } from '../hooks/usePurchaseOrderItems';
 import { PurchaseOrderItemsTable } from '../components/PurchaseOrderItemsTable';
+import { useCanWriteModule } from '../../../auth/rbac';
 
 const formatDate = (value: string) => {
   if (!value) return '-';
@@ -47,6 +48,7 @@ export function DetailsPurchaseOrderPage() {
   const { purchaseOrderId } = useParams();
   const navigate = useNavigate();
   const deleteMutation = useDeletePurchaseOrder();
+  const canWritePO = useCanWriteModule('purchase-orders');
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
 
   const { data: purchaseOrder, isLoading: isHeadLoading, isError: isHeadError } = usePurchaseOrder(purchaseOrderId);
@@ -119,26 +121,28 @@ export function DetailsPurchaseOrderPage() {
             <CardDescription>Detail Purchase Order (read only)</CardDescription>
           </div>
 
-          <div className="flex items-center gap-2">
-            {purchaseOrder && (
-              <Button asChild type="button" variant="secondary" size="sm" className="h-9 w-9 p-0">
-                <Link to={`/inventory/purchase-orders/${purchaseOrder.id}/edit`} aria-label="Edit purchase order">
-                  <Pencil className="h-4 w-4" />
-                </Link>
+          {canWritePO && (
+            <div className="flex items-center gap-2">
+              {purchaseOrder && (
+                <Button asChild type="button" variant="secondary" size="sm" className="h-9 w-9 p-0">
+                  <Link to={`/inventory/purchase-orders/${purchaseOrder.id}/edit`} aria-label="Edit purchase order">
+                    <Pencil className="h-4 w-4" />
+                  </Link>
+                </Button>
+              )}
+              <Button
+                type="button"
+                variant="destructive"
+                size="sm"
+                className="h-9 w-9 p-0"
+                onClick={() => setIsDeleteDialogOpen(true)}
+                disabled={!purchaseOrder || deleteMutation.isPending}
+                aria-label="Delete purchase order"
+              >
+                <Trash2 className="h-4 w-4" />
               </Button>
-            )}
-            <Button
-              type="button"
-              variant="destructive"
-              size="sm"
-              className="h-9 w-9 p-0"
-              onClick={() => setIsDeleteDialogOpen(true)}
-              disabled={!purchaseOrder || deleteMutation.isPending}
-              aria-label="Delete purchase order"
-            >
-              <Trash2 className="h-4 w-4" />
-            </Button>
-          </div>
+            </div>
+          )}
         </div>
       </CardHeader>
 

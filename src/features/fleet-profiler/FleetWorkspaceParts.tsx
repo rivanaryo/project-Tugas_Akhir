@@ -20,7 +20,7 @@ export function Panel({ title, subtitle, icon, action, children, className = '' 
 const dimensionFields = [['length_cm', 'Panjang'], ['width_cm', 'Lebar'], ['height_cm', 'Tinggi']] as const;
 
 export function BoxEditor({ initial, onSave, onClose, existingIds }: { initial: CargoBox; onSave: (box: CargoBox) => void; onClose: () => void; existingIds: string[] }) {
-  const { register, handleSubmit, setError, formState: { errors } } = useForm<CargoBox>({ resolver: zodResolver(boxSchema), defaultValues: initial });
+  const { register, handleSubmit, setError, formState: { errors } } = useForm<CargoBox>({ resolver: zodResolver(boxSchema), defaultValues: { ...initial, quantity: initial.quantity ?? 1 } });
   return <Dialog open onOpenChange={(open) => !open && onClose()}><DialogContent><DialogHeader><DialogTitle>Profil Box</DialogTitle><DialogDescription>Satu baris adalah satu box fisik. Dimensi dalam sentimeter.</DialogDescription></DialogHeader>
     <form className="mt-4 space-y-4" onSubmit={handleSubmit((box) => {
       if (existingIds.includes(box.box_id)) { setError('box_id', { message: 'Kode box sudah digunakan' }); return; }
@@ -29,7 +29,7 @@ export function BoxEditor({ initial, onSave, onClose, existingIds }: { initial: 
       <div className="space-y-2"><Label htmlFor="box-id">Kode Box</Label><Input id="box-id" autoFocus {...register('box_id')} />{errors.box_id && <p className="fp-error">{errors.box_id.message}</p>}</div>
       <div className="space-y-2"><Label htmlFor="box-name">Nama Barang</Label><Input id="box-name" {...register('name')} />{errors.name && <p className="fp-error">{errors.name.message}</p>}</div>
       <div className="grid grid-cols-3 gap-3">{dimensionFields.map(([key, label]) => <div key={key} className="space-y-2"><Label htmlFor={`box-${key}`}>{label} (cm)</Label><Input id={`box-${key}`} type="number" min="0.01" max="10000" step="any" {...register(`dimensions.${key}`, { valueAsNumber: true })} />{errors.dimensions?.[key] && <p className="fp-error">{errors.dimensions[key]?.message}</p>}</div>)}</div>
-      <label className="flex items-start gap-3 rounded-xl border border-border bg-surface-2/40 p-3 text-sm"><input type="checkbox" className="mt-1 accent-blue-500" {...register('allow_rotation')} /><span>Izinkan Rotasi<span className="mt-1 block text-xs text-text">Box boleh diubah orientasinya saat pengecekan dimensi.</span></span></label>
+      <div className="grid grid-cols-2 gap-3"><div className="space-y-2"><Label htmlFor="box-quantity">Jumlah Unit</Label><Input id="box-quantity" type="number" min="1" max="100000" step="1" {...register('quantity', { valueAsNumber: true })} />{errors.quantity && <p className="fp-error">{errors.quantity.message}</p>}</div><label className="flex items-start gap-3 self-end rounded-xl border border-border bg-surface-2/40 p-3 text-sm"><input type="checkbox" className="mt-1 accent-blue-500" {...register('allow_rotation')} /><span>Izinkan Rotasi<span className="mt-1 block text-xs text-text">Box boleh diubah orientasinya saat pengecekan dimensi.</span></span></label></div>
       <DialogFooter><Button type="button" variant="secondary" onClick={onClose}>Batal</Button><Button type="submit">Simpan Box</Button></DialogFooter>
     </form>
   </DialogContent></Dialog>;
@@ -59,7 +59,7 @@ export function CargoPreview({ dimensions, view, placements = [], selectedId, on
   const p = (x: number, y: number, z = 0) => view === 'iso' ? [310 + (x - y) * scale * 0.82, 235 + (x + y) * scale * 0.35 - z * scale * 0.75] : view === 'top' ? [180 + x * scale, 110 + y * scale] : [180 + x * scale, 320 - z * scale];
   const points = (vertices: number[][]) => vertices.map((v) => p(v[0], v[1], v[2] ?? 0).join(',')).join(' ');
   const floor = [[0, 0], [length, 0], [length, width], [0, width]];
-  return <svg viewBox="0 0 680 440" className="fp-preview-svg" role="img" aria-label={`Preview bak ${length} kali ${width} kali ${height} cm${placements.length ? ', penempatan box demo hardcoded' : ', ruang muat kosong'}`}>
+  return <svg viewBox="0 0 680 440" className="fp-preview-svg" role="img" aria-label={`Preview bak ${length} kali ${width} kali ${height} cm, ruang muat`}>
     <defs><pattern id={`${uid}-grid`} width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.7" fill="#334155" /></pattern><linearGradient id={`${uid}-floor`} x1="0" y1="0" x2="1" y2="1"><stop stopColor="#0c3960" stopOpacity=".7" /><stop offset="1" stopColor="#0b1422" /></linearGradient></defs>
     <rect width="680" height="440" fill={`url(#${uid}-grid)`} />
     {view !== 'side' && <polygon points={points(floor)} fill={`url(#${uid}-floor)`} stroke="#38bdf8" strokeWidth="1.5" />}
@@ -77,6 +77,6 @@ export function CargoPreview({ dimensions, view, placements = [], selectedId, on
       </g>;
     })}
     <text x="340" y="394" textAnchor="middle" fill="#7dd3fc">P {format(length)} cm × L {format(width)} cm × T {format(height)} cm</text>
-    <text x="340" y="418" textAnchor="middle" fill="#64748b">{placements.length ? 'DEMO HARDCODED · BUKAN HASIL ALGORITMA' : 'PREVIEW DIMENSI · RUANG MUAT KOSONG'}</text>
+    <text x="340" y="418" textAnchor="middle" fill="#64748b">{placements.length ? 'PENEMPATAN BOX · HASIL PREDIKSI' : 'PREVIEW DIMENSI · RUANG MUAT'}</text>
   </svg>;
 }

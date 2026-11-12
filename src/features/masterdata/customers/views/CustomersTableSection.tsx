@@ -30,8 +30,10 @@ import { useDeleteCustomer } from '../hooks/useDeleteCustomer';
 import { useMasterdataListFilters } from '../../hooks/useMasterdataListFilters';
 import { masterdataExportService } from '../../services/masterdataExportService';
 import type { Customer } from '../types/customer.types';
+import { useCanWriteModule } from '../../../auth/rbac';
 
 export function CustomersTableSection() {
+  const canWrite = useCanWriteModule('masterdata');
   const { page, perPage, uiFilters, queryFilters, setPage, updateFilters, resetFilters } = useMasterdataListFilters();
   const [updatingCustomerId, setUpdatingCustomerId] = useState<string | number | null>(null);
   const [deletingCustomerId, setDeletingCustomerId] = useState<string | number | null>(null);
@@ -119,14 +121,18 @@ export function CustomersTableSection() {
           </div>
 
           <div className="flex items-center gap-2">
-            <ExportButton
-              onExport={() => masterdataExportService.exportMasterdata('customers', { q: uiFilters.q })}
-              filename={`customers-${new Date().toISOString().split('T')[0]}.xlsx`}
-              disabled={isLoading || isFetching}
-              size="sm"
-              label="Export Excel"
-            />
-            <AddCustomerDialog onCreated={() => setPage(1)} />
+            {canWrite && (
+              <>
+                <ExportButton
+                  onExport={() => masterdataExportService.exportMasterdata('customers', { q: uiFilters.q })}
+                  filename={`customers-${new Date().toISOString().split('T')[0]}.xlsx`}
+                  disabled={isLoading || isFetching}
+                  size="sm"
+                  label="Export Excel"
+                />
+                <AddCustomerDialog onCreated={() => setPage(1)} />
+              </>
+            )}
           </div>
         </div>
       </CardHeader>
@@ -145,8 +151,8 @@ export function CustomersTableSection() {
             isLoading={isLoading}
             isError={isError}
             rowStartNumber={meta?.from ?? 1}
-            onEditCustomer={handleEditCustomer}
-            onDeleteCustomer={handleDeleteCustomer}
+            onEditCustomer={canWrite ? handleEditCustomer : undefined}
+            onDeleteCustomer={canWrite ? handleDeleteCustomer : undefined}
             updatingCustomerId={updatingCustomerId}
             deletingCustomerId={deletingCustomerId}
           />

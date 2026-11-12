@@ -44,6 +44,10 @@ const createItemSchema = z.object({
 	category_id: z.string().min(1, 'Category is required'),
 	unit_id: z.string().min(1, 'Unit is required'),
 	is_active: z.boolean().default(true),
+	length_cm: z.number().gt(0, 'Must be greater than 0').max(10000, 'Max 10.000').nullable().optional(),
+	width_cm: z.number().gt(0, 'Must be greater than 0').max(10000, 'Max 10.000').nullable().optional(),
+	height_cm: z.number().gt(0, 'Must be greater than 0').max(10000, 'Max 10.000').nullable().optional(),
+	weight_kg: z.number().gt(0, 'Must be greater than 0').max(100000, 'Max 100.000').nullable().optional(),
 });
 
 interface ItemApiErrorResponse {
@@ -64,6 +68,10 @@ interface ProductDetailResponse {
 		category_id: string | number;
 		unit_id: string | number;
 		is_active?: boolean;
+		length_cm?: number | null;
+		width_cm?: number | null;
+		height_cm?: number | null;
+		weight_kg?: number | null;
 	};
 }
 
@@ -103,6 +111,10 @@ export function CreateItemsPage() {
 			category_id: '',
 			unit_id: '',
 			is_active: true,
+			length_cm: null,
+			width_cm: null,
+			height_cm: null,
+			weight_kg: null,
 		},
 	});
 
@@ -247,6 +259,10 @@ export function CreateItemsPage() {
 					category_id: String(product.category_id),
 					unit_id: String(product.unit_id),
 					is_active: product.is_active ?? true,
+					length_cm: product.length_cm ?? null,
+					width_cm: product.width_cm ?? null,
+					height_cm: product.height_cm ?? null,
+					weight_kg: product.weight_kg ?? null,
 				});
 			} catch {
 				if (!mounted) {
@@ -390,6 +406,32 @@ export function CreateItemsPage() {
 								/>
 								<span>{isActive ? 'Aktif' : 'Tidak Aktif'}</span>
 							</label>
+						</div>
+
+						<div className="space-y-2 md:col-span-2">
+							<Label>Dimensi & Berat (opsional)</Label>
+							<p className="text-xs text-text">Wajib diisi agar produk bisa dipakai untuk generate Fleet Profiler dari Sales Delivery.</p>
+							<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+								{([
+									['length_cm', 'Panjang (cm)'],
+									['width_cm', 'Lebar (cm)'],
+									['height_cm', 'Tinggi (cm)'],
+									['weight_kg', 'Berat (kg)'],
+								] as const).map(([key, label]) => (
+									<div key={key} className="space-y-2">
+										<Label htmlFor={`item-${key}`}>{label}</Label>
+										<Input
+											id={`item-${key}`}
+											type="number"
+											min="0"
+											step="any"
+											placeholder="-"
+											{...register(key, { setValueAs: (value) => (value === '' || value == null ? null : Number(value)) })}
+										/>
+										{errors[key]?.message && <p className="text-sm text-rose-400">{errors[key]?.message}</p>}
+									</div>
+								))}
+							</div>
 						</div>
 					</div>
 

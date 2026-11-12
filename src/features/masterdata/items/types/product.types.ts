@@ -13,6 +13,10 @@ export interface Product {
     unit_name: string;
   };
   is_active: boolean;
+  length_cm?: number | null;
+  width_cm?: number | null;
+  height_cm?: number | null;
+  weight_kg?: number | null;
   created_at?: string;
   updated_at?: string;
 }

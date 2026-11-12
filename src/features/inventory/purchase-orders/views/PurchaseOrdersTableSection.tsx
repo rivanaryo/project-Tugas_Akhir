@@ -27,8 +27,10 @@ import { useDeletePurchaseOrder } from '../hooks/useDeletePurchaseOrder';
 import { usePurchaseOrderFilters } from '../hooks/usePurchaseOrderFilters';
 import { usePurchaseOrders } from '../hooks/usePurchaseOrders';
 import type { PurchaseOrderHead } from '../types/purchaseOrder.types';
+import { useCanWriteModule } from '../../../auth/rbac';
 
 export function PurchaseOrdersTableSection() {
+  const canWritePO = useCanWriteModule('purchase-orders');
   const { page, perPage, uiFilters, queryFilters, setPage, updateFilters, resetFilters } = usePurchaseOrderFilters();
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const [selectedPurchaseOrder, setSelectedPurchaseOrder] = useState<PurchaseOrderHead | null>(null);
@@ -96,12 +98,14 @@ export function PurchaseOrdersTableSection() {
             <CardDescription>Kelola data Purchase Order</CardDescription>
           </div>
 
-          <Button asChild type="button" size="sm" className="gap-1.5">
-            <Link to="/inventory/purchase-orders/create">
-              <Plus className="h-4 w-4" />
-              Tambah
-            </Link>
-          </Button>
+          {canWritePO && (
+            <Button asChild type="button" size="sm" className="gap-1.5">
+              <Link to="/inventory/purchase-orders/create">
+                <Plus className="h-4 w-4" />
+                Tambah
+              </Link>
+            </Button>
+          )}
         </div>
       </CardHeader>
 
@@ -122,8 +126,9 @@ export function PurchaseOrdersTableSection() {
             isLoading={isLoading}
             isError={isError}
             rowStartNumber={meta?.from ?? 1}
-            onDeletePurchaseOrder={handleDeletePurchaseOrder}
+            onDeletePurchaseOrder={canWritePO ? handleDeletePurchaseOrder : undefined}
             deletingPurchaseOrderId={deletingPurchaseOrderId}
+            canWrite={canWritePO}
           />
 
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">

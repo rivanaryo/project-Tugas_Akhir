@@ -16,8 +16,10 @@ import { useMasterdataListFilters } from '../../hooks/useMasterdataListFilters';
 import { masterdataExportService } from '../../services/masterdataExportService';
 import { usePricelists } from '../hooks/usePricelists';
 import { Plus } from 'lucide-react';
+import { useCanWriteModule } from '../../../auth/rbac';
 
 export function PricelistsTableSection() {
+  const canWrite = useCanWriteModule('masterdata');
   const { page, perPage, uiFilters, queryFilters, setPage, updateFilters, resetFilters } = useMasterdataListFilters();
 
   const { data, isLoading, isError, isFetching } = usePricelists({ page, perPage, filters: queryFilters });
@@ -66,19 +68,23 @@ export function PricelistsTableSection() {
             <CardDescription>Kelola data pricelist vendor per produk</CardDescription>
           </div>
             <div className="flex items-center gap-2">
-              <ExportButton
-                onExport={() => masterdataExportService.exportMasterdata('pricelists', { q: uiFilters.q })}
-                filename={`pricelists-${new Date().toISOString().split('T')[0]}.xlsx`}
-                disabled={isLoading || isFetching}
-                size="sm"
-                label="Export Excel"
-              />
-              <Button asChild type="button" size="sm" className="gap-1.5">
-                <Link to="/masterdata/pricelists/create">
-                  <Plus className="h-4 w-4" />
-                  Tambah
-                </Link>
-              </Button>
+              {canWrite && (
+                <>
+                  <ExportButton
+                    onExport={() => masterdataExportService.exportMasterdata('pricelists', { q: uiFilters.q })}
+                    filename={`pricelists-${new Date().toISOString().split('T')[0]}.xlsx`}
+                    disabled={isLoading || isFetching}
+                    size="sm"
+                    label="Export Excel"
+                  />
+                  <Button asChild type="button" size="sm" className="gap-1.5">
+                    <Link to="/masterdata/pricelists/create">
+                      <Plus className="h-4 w-4" />
+                      Tambah
+                    </Link>
+                  </Button>
+                </>
+              )}
             </div>
         </div>
       </CardHeader>

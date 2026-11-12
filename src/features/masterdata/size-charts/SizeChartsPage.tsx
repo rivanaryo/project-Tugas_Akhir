@@ -31,6 +31,7 @@ import { EditSizeChartDialog } from './components/EditSizeChartDialog';
 import { useDeleteSizeChart } from './hooks/useDeleteSizeChart';
 import { useSizeCharts } from './hooks/useSizeCharts';
 import type { SizeChart } from './types/sizeChart.types';
+import { useCanWriteModule } from '../../auth/rbac';
 
 interface SizeChartGroup {
 	productId: string;
@@ -41,6 +42,7 @@ interface SizeChartGroup {
 export function SizeChartsPage() {
 	"use no memo";
 
+	const canWrite = useCanWriteModule('masterdata');
 	const { page, perPage, uiFilters, queryFilters, setPage, updateFilters, resetFilters } =
 		useMasterdataListFilters();
 	const [deletingId, setDeletingId] = useState<string | null>(null);
@@ -144,7 +146,7 @@ export function SizeChartsPage() {
 								Standar ukuran dan spesifikasi untuk setiap produk.
 							</CardDescription>
 						</div>
-						<AddSizeChartDialog />
+						{canWrite && <AddSizeChartDialog />}
 					</div>
 				</CardHeader>
 				<CardContent>
@@ -188,7 +190,7 @@ export function SizeChartsPage() {
 															<th className="px-4 py-3 font-semibold text-text-h">Panjang Baju</th>
 															<th className="px-4 py-3 font-semibold text-text-h">Panjang Lengan</th>
 															<th className="px-4 py-3 font-semibold text-text-h">Lebar Bahu</th>
-															<th className="px-4 py-3 text-right font-semibold text-text-h">Aksi</th>
+															{canWrite && <th className="px-4 py-3 text-right font-semibold text-text-h">Aksi</th>}
 														</tr>
 													</thead>
 													<tbody className="divide-y divide-border bg-surface-1">
@@ -201,6 +203,7 @@ export function SizeChartsPage() {
 																<td className="px-4 py-3 text-text">{formatMeasurement(row.body_length)}</td>
 																<td className="px-4 py-3 text-text">{formatMeasurement(row.sleeve_length)}</td>
 																<td className="px-4 py-3 text-text">{formatMeasurement(row.shoulder_width)}</td>
+																{canWrite && (
 																<td className="px-4 py-3 text-right">
 																	<div className="flex justify-end gap-1">
 																		<EditSizeChartDialog sizeChart={row} />
@@ -217,6 +220,7 @@ export function SizeChartsPage() {
 																		</Button>
 																	</div>
 																</td>
+																)}
 															</tr>
 														))}
 													</tbody>

@@ -123,14 +123,42 @@
             "success": true,
             "data": {
               "kpi": {
-                "revenue_month": { "value": 12000000, "growth": 20.0 },
-                "active_po": { "value": 3, "breakdown": { "draft": 1, "approved": 2, "received": 5, "cancelled": 1 } },
-                "material_expense": { "value": 4500000, "growth": -10.5 },
-                "unpaid_invoices": { "value": 7500000, "count": 2 },
-                "gross_revenue": { "value": 12000000, "growth": 20.0 },
-                "cash_in_bank": { "value": 25000000, "accounts": 2 },
-                "pending_payables": { "value": 3000000, "due_this_week": 1 },
-                "collection_rate": { "value": 66.7 }
+                "revenue_month": {
+                  "value": 12000000,
+                  "growth": 20.0
+                },
+                "active_po": {
+                  "value": 3,
+                  "breakdown": {
+                    "draft": 1,
+                    "approved": 2,
+                    "received": 5,
+                    "cancelled": 1
+                  }
+                },
+                "material_expense": {
+                  "value": 4500000,
+                  "growth": -10.5
+                },
+                "unpaid_invoices": {
+                  "value": 7500000,
+                  "count": 2
+                },
+                "gross_revenue": {
+                  "value": 12000000,
+                  "growth": 20.0
+                },
+                "cash_in_bank": {
+                  "value": 25000000,
+                  "accounts": 2
+                },
+                "pending_payables": {
+                  "value": 3000000,
+                  "due_this_week": 1
+                },
+                "collection_rate": {
+                  "value": 66.7
+                }
               },
               "pipeline_summary": {
                 "paid_amount": 5000000,
@@ -190,7 +218,14 @@
             }
           },
           "notes": "pipeline hanya berisi invoice Sales (receivable); vendor_payments/payable tidak dicampur. Urutan: invoice_date DESC, id ASC (deterministik). pipeline_summary dihitung dari seluruh cakupan invoice non-cancelled, bukan satu halaman. partial payment berkontribusi ke paid_amount sekaligus pending_amount. active_work_orders diurutkan priority (high>medium>low), due_date ASC, id; total menghitung semua work order non-completed/non-cancelled sebelum limit. Field legacy gross_revenue, cash_in_bank, pending_payables, collection_rate dipertahankan.",
-          "response_422": { "message": "The page field must be at least 1.", "errors": { "page": ["The page field must be at least 1."] } }
+          "response_422": {
+            "message": "The page field must be at least 1.",
+            "errors": {
+              "page": [
+                "The page field must be at least 1."
+              ]
+            }
+          }
         },
         {
           "method": "GET",
@@ -198,14 +233,42 @@
           "response_200": {
             "success": true,
             "data": {
-              "revenue_month": { "value": 12000000, "growth": 20.0 },
-              "active_po": { "value": 3, "breakdown": { "draft": 1, "approved": 2, "received": 5, "cancelled": 1 } },
-              "material_expense": { "value": 4500000, "growth": -10.5 },
-              "unpaid_invoices": { "value": 7500000, "count": 2 },
-              "gross_revenue": { "value": 12000000, "growth": 20.0 },
-              "cash_in_bank": { "value": 25000000, "accounts": 2 },
-              "pending_payables": { "value": 3000000, "due_this_week": 1 },
-              "collection_rate": { "value": 66.7 }
+              "revenue_month": {
+                "value": 12000000,
+                "growth": 20.0
+              },
+              "active_po": {
+                "value": 3,
+                "breakdown": {
+                  "draft": 1,
+                  "approved": 2,
+                  "received": 5,
+                  "cancelled": 1
+                }
+              },
+              "material_expense": {
+                "value": 4500000,
+                "growth": -10.5
+              },
+              "unpaid_invoices": {
+                "value": 7500000,
+                "count": 2
+              },
+              "gross_revenue": {
+                "value": 12000000,
+                "growth": 20.0
+              },
+              "cash_in_bank": {
+                "value": 25000000,
+                "accounts": 2
+              },
+              "pending_payables": {
+                "value": 3000000,
+                "due_this_week": 1
+              },
+              "collection_rate": {
+                "value": 66.7
+              }
             }
           },
           "notes": "Definisi identik dengan data.kpi pada GET /dashboard."
@@ -284,13 +347,22 @@
                   "id": "uuid",
                   "payment_number": "PAY-2026-001",
                   "sales_order_id": "uuid",
-                  "sales_order": { "id": "uuid", "order_number": "SO-001" },
+                  "sales_order": {
+                    "id": "uuid",
+                    "order_number": "SO-001"
+                  },
                   "customer_id": "uuid",
-                  "customer": { "id": "uuid", "customer_name": "PT Maju Jaya" },
+                  "customer": {
+                    "id": "uuid",
+                    "customer_name": "PT Maju Jaya"
+                  },
                   "type": "dp",
                   "amount": 500000,
                   "account_id": "uuid",
-                  "account": { "id": "uuid", "account_name": "BCA" },
+                  "account": {
+                    "id": "uuid",
+                    "account_name": "BCA"
+                  },
                   "payment_date": "2026-10-17",
                   "status": "paid",
                   "created_at": "2026-10-17T00:00:00.000000Z",
@@ -552,7 +624,11 @@
                   "warehouse_id": "uuid",
                   "stock_level": 0,
                   "min_stock_level": 10,
-                  "is_active": true
+                  "is_active": true,
+                  "length_cm": 60.0,
+                  "width_cm": 40.0,
+                  "height_cm": 30.0,
+                  "weight_kg": 2.5
                 }
               ],
               "total": 1
@@ -569,7 +645,11 @@
             "warehouse_id": "uuid",
             "stock_level": 0,
             "min_stock_level": 10,
-            "is_active": true
+            "is_active": true,
+            "length_cm": 60.0,
+            "width_cm": 40.0,
+            "height_cm": 30.0,
+            "weight_kg": 2.5
           },
           "response_201": {
             "success": true,
@@ -582,7 +662,11 @@
               "warehouse_id": "uuid",
               "stock_level": 0,
               "min_stock_level": 10,
-              "is_active": true
+              "is_active": true,
+              "length_cm": 60.0,
+              "width_cm": 40.0,
+              "height_cm": 30.0,
+              "weight_kg": 2.5
             }
           },
           "validation": {
@@ -592,8 +676,13 @@
             "warehouse_id": "nullable|uuid|exists:warehouses,id",
             "stock_level": "sometimes|integer|min:0",
             "min_stock_level": "sometimes|integer|min:0",
-            "is_active": "sometimes|boolean"
-          }
+            "is_active": "sometimes|boolean",
+            "length_cm": "sometimes|nullable|numeric|gt:0|lte:10000",
+            "width_cm": "sometimes|nullable|numeric|gt:0|lte:10000",
+            "height_cm": "sometimes|nullable|numeric|gt:0|lte:10000",
+            "weight_kg": "sometimes|nullable|numeric|gt:0|lte:100000"
+          },
+          "notes": "Field dimensi/berat (cm/kg) opsional however WAJIB diisi agar produk bisa dipakai untuk generate Fleet Profiler dari Sales Delivery (endpoint /fleet-profiler/deliveries menandai ready=false bila kosong)."
         },
         {
           "method": "GET",
@@ -1297,7 +1386,10 @@
             "receipt_date": "2026-10-17",
             "status": "draft",
             "items": [
-              { "purchase_order_item_id": "uuid", "qty_received": 50 }
+              {
+                "purchase_order_item_id": "uuid",
+                "qty_received": 50
+              }
             ]
           },
           "response_201": {
@@ -1374,7 +1466,11 @@
             "status": "received",
             "notes": "Hasil produksi SPK-001 size M",
             "items": [
-              { "work_order_id": "uuid", "qty_good": 48, "qty_reject": 2 }
+              {
+                "work_order_id": "uuid",
+                "qty_good": 48,
+                "qty_reject": 2
+              }
             ]
           },
           "response_201": {
@@ -1474,7 +1570,10 @@
             ]
           },
           "calculation": {
-            "work_order_statuses": ["draft", "in-progress"],
+            "work_order_statuses": [
+              "draft",
+              "in-progress"
+            ],
             "tech_pack": "Uses work_order.tech_pack_id, then falls back to the latest approved tech pack for product_id",
             "required": "work_order.quantity * tech_pack_bom_items.usage, rounded to 2 decimals",
             "purchased": "Sums approved/received purchase order items; uses good_receipt_items.qty_received when available",
@@ -1533,11 +1632,20 @@
             "gsm": 330,
             "thread": "Polyester 30/2",
             "zipper": "YKK #5",
-            "accessories": ["drawcord", "eyelet"],
+            "accessories": [
+              "drawcord",
+              "eyelet"
+            ],
             "status": "draft",
             "product_id": "uuid",
             "size_charts": [
-              { "size": "M", "body_length": 68, "chest_width": 50, "sleeve_length": 58, "shoulder_width": 40 }
+              {
+                "size": "M",
+                "body_length": 68,
+                "chest_width": 50,
+                "sleeve_length": 58,
+                "shoulder_width": 40
+              }
             ],
             "bom_items": [
               {
@@ -1571,7 +1679,10 @@
               "gsm": 330,
               "thread": "Polyester 30/2",
               "zipper": "YKK #5",
-              "accessories": ["drawcord", "eyelet"],
+              "accessories": [
+                "drawcord",
+                "eyelet"
+              ],
               "status": "draft",
               "product_id": "uuid",
               "product": {
@@ -1579,7 +1690,14 @@
                 "product_name": "Hoodie Fleece Custom"
               },
               "size_charts": [
-                { "id": "uuid", "size": "M", "body_length": 68, "chest_width": 50, "sleeve_length": 58, "shoulder_width": 40 }
+                {
+                  "id": "uuid",
+                  "size": "M",
+                  "body_length": 68,
+                  "chest_width": 50,
+                  "sleeve_length": 58,
+                  "shoulder_width": 40
+                }
               ],
               "bom_items": [
                 {
@@ -1666,7 +1784,10 @@
               "gsm": 330,
               "thread": "Polyester 30/2",
               "zipper": "YKK #5",
-              "accessories": ["drawcord", "eyelet"],
+              "accessories": [
+                "drawcord",
+                "eyelet"
+              ],
               "status": "draft",
               "product_id": "uuid",
               "product": {
@@ -1674,7 +1795,14 @@
                 "product_name": "Hoodie Fleece Custom"
               },
               "size_charts": [
-                { "id": "uuid", "size": "M", "body_length": 68, "chest_width": 50, "sleeve_length": 58, "shoulder_width": 40 }
+                {
+                  "id": "uuid",
+                  "size": "M",
+                  "body_length": 68,
+                  "chest_width": 50,
+                  "sleeve_length": 58,
+                  "shoulder_width": 40
+                }
               ],
               "bom_items": [
                 {
@@ -1743,10 +1871,17 @@
                 {
                   "id": "uuid",
                   "material_product_id": "uuid",
-                  "material": { "id": "uuid", "product_name": "Cotton Fleece 330 GSM" },
+                  "material": {
+                    "id": "uuid",
+                    "product_name": "Cotton Fleece 330 GSM"
+                  },
                   "usage": 3,
                   "unit_id": "uuid",
-                  "unit": { "id": "uuid", "unit_code": "MTR", "unit_name": "Meter" },
+                  "unit": {
+                    "id": "uuid",
+                    "unit_code": "MTR",
+                    "unit_name": "Meter"
+                  },
                   "cost_per_unit": 35000,
                   "total": 105000
                 }
@@ -1773,21 +1908,31 @@
         {
           "method": "PATCH",
           "path": "/rd/tech-packs/{id}",
-          "request": { "status": "review" },
+          "request": {
+            "status": "review"
+          },
           "response_200": {
             "success": true,
             "message": "Tech pack berhasil diperbarui",
-            "data": { "id": "uuid", "status": "review" }
+            "data": {
+              "id": "uuid",
+              "status": "review"
+            }
           }
         },
         {
           "method": "PATCH",
           "path": "/rd/tech-packs/{id}/status",
-          "request": { "status": "approved" },
+          "request": {
+            "status": "approved"
+          },
           "response_200": {
             "success": true,
             "message": "Status tech pack berhasil diperbarui",
-            "data": { "id": "uuid", "status": "approved" }
+            "data": {
+              "id": "uuid",
+              "status": "approved"
+            }
           }
         },
         {
@@ -1847,11 +1992,17 @@
         {
           "method": "PATCH",
           "path": "/rd/samples/{id}/status",
-          "request": { "status": "revision" },
+          "request": {
+            "status": "revision"
+          },
           "response_200": {
             "success": true,
             "message": "Status sample berhasil diperbarui",
-            "data": { "id": "uuid", "status": "revision", "revision_count": 1 }
+            "data": {
+              "id": "uuid",
+              "status": "revision",
+              "revision_count": 1
+            }
           }
         },
         {
@@ -2030,7 +2181,10 @@
                   "id": "uuid",
                   "quotation_number": "SQ-2026-001",
                   "customer_id": "uuid",
-                  "customer": { "id": "uuid", "customer_name": "SD Negeri 1 Jakarta" },
+                  "customer": {
+                    "id": "uuid",
+                    "customer_name": "SD Negeri 1 Jakarta"
+                  },
                   "quotation_date": "2026-10-30",
                   "valid_until": "2026-11-14",
                   "status": "draft",
@@ -2062,7 +2216,10 @@
               "id": "uuid",
               "quotation_number": "SQ-2026-001",
               "customer_id": "uuid",
-              "customer": { "id": "uuid", "customer_name": "SD Negeri 1 Jakarta" },
+              "customer": {
+                "id": "uuid",
+                "customer_name": "SD Negeri 1 Jakarta"
+              },
               "quotation_date": "2026-10-30",
               "valid_until": "2026-11-14",
               "status": "draft",
@@ -2094,7 +2251,10 @@
               "id": "uuid",
               "quotation_number": "SQ-2026-001",
               "customer_id": "uuid",
-              "customer": { "id": "uuid", "customer_name": "SD Negeri 1 Jakarta" },
+              "customer": {
+                "id": "uuid",
+                "customer_name": "SD Negeri 1 Jakarta"
+              },
               "quotation_date": "2026-10-30",
               "valid_until": "2026-11-14",
               "status": "sent",
@@ -2107,7 +2267,10 @@
                   "id": "uuid",
                   "sales_quotation_id": "uuid",
                   "product_id": "uuid",
-                  "product": { "id": "uuid", "product_name": "Seragam SD Putih Merah" },
+                  "product": {
+                    "id": "uuid",
+                    "product_name": "Seragam SD Putih Merah"
+                  },
                   "size": "M",
                   "quantity": 100,
                   "unit_price": 150000,
@@ -2219,7 +2382,10 @@
                 "id": "uuid",
                 "sales_quotation_id": "uuid",
                 "product_id": "uuid",
-                "product": { "id": "uuid", "product_name": "Seragam SD Putih Merah" },
+                "product": {
+                  "id": "uuid",
+                  "product_name": "Seragam SD Putih Merah"
+                },
                 "size": "S",
                 "quantity": 30,
                 "unit_price": 150000,
@@ -2231,7 +2397,10 @@
                 "id": "uuid",
                 "sales_quotation_id": "uuid",
                 "product_id": "uuid",
-                "product": { "id": "uuid", "product_name": "Seragam SD Putih Merah" },
+                "product": {
+                  "id": "uuid",
+                  "product_name": "Seragam SD Putih Merah"
+                },
                 "size": "M",
                 "quantity": 50,
                 "unit_price": 150000,
@@ -2243,7 +2412,10 @@
                 "id": "uuid",
                 "sales_quotation_id": "uuid",
                 "product_id": "uuid",
-                "product": { "id": "uuid", "product_name": "Seragam SD Putih Merah" },
+                "product": {
+                  "id": "uuid",
+                  "product_name": "Seragam SD Putih Merah"
+                },
                 "size": "L",
                 "quantity": 20,
                 "unit_price": 150000,
@@ -2364,7 +2536,10 @@
                   "id": "uuid",
                   "order_number": "SO-2026-001",
                   "customer_id": "uuid",
-                  "customer": { "id": "uuid", "customer_name": "PT Maju Jaya" },
+                  "customer": {
+                    "id": "uuid",
+                    "customer_name": "PT Maju Jaya"
+                  },
                   "sales_quotation_id": "uuid | null (diisi otomatis saat convert dari sales quotation)",
                   "order_date": "2026-10-17",
                   "status": "draft",
@@ -2405,7 +2580,10 @@
               "id": "uuid",
               "order_number": "SO-2026-001",
               "customer_id": "uuid",
-              "customer": { "id": "uuid", "customer_name": "PT Maju Jaya" },
+              "customer": {
+                "id": "uuid",
+                "customer_name": "PT Maju Jaya"
+              },
               "sales_quotation_id": "uuid | null (diisi otomatis saat convert dari sales quotation)",
               "order_date": "2026-10-17",
               "status": "draft",
@@ -2593,7 +2771,10 @@
                 {
                   "id": "uuid",
                   "account_id": "uuid",
-                  "account": { "id": "uuid", "account_name": "BCA Operasional" },
+                  "account": {
+                    "id": "uuid",
+                    "account_name": "BCA Operasional"
+                  },
                   "transaction_date": "2026-10-17",
                   "direction": "in",
                   "amount": 500000,
@@ -2604,7 +2785,10 @@
                   "status": "posted",
                   "transfer_group_id": null,
                   "reversal_of_id": null,
-                  "created_by": { "id": "uuid", "email": "admin@gmail.com" },
+                  "created_by": {
+                    "id": "uuid",
+                    "email": "admin@gmail.com"
+                  },
                   "created_at": "2026-10-17T08:00:00.000000Z"
                 }
               ],
@@ -2628,8 +2812,16 @@
             "success": true,
             "message": "Adjustment akun berhasil dibuat",
             "data": {
-              "transaction": { "id": "uuid", "direction": "in", "amount": 100000, "reference_type": "account_adjustment" },
-              "account": { "id": "uuid", "balance": 13600000 }
+              "transaction": {
+                "id": "uuid",
+                "direction": "in",
+                "amount": 100000,
+                "reference_type": "account_adjustment"
+              },
+              "account": {
+                "id": "uuid",
+                "balance": 13600000
+              }
             }
           },
           "validation": {
@@ -2656,10 +2848,24 @@
             "message": "Transfer antar akun berhasil",
             "data": {
               "transfer_group_id": "uuid",
-              "source_transaction": { "id": "uuid", "direction": "out", "amount": 1000000 },
-              "destination_transaction": { "id": "uuid", "direction": "in", "amount": 1000000 },
-              "source_account": { "id": "uuid", "balance": 12500000 },
-              "destination_account": { "id": "uuid", "balance": 1000000 }
+              "source_transaction": {
+                "id": "uuid",
+                "direction": "out",
+                "amount": 1000000
+              },
+              "destination_transaction": {
+                "id": "uuid",
+                "direction": "in",
+                "amount": 1000000
+              },
+              "source_account": {
+                "id": "uuid",
+                "balance": 12500000
+              },
+              "destination_account": {
+                "id": "uuid",
+                "balance": 1000000
+              }
             }
           },
           "validation": {
@@ -2674,11 +2880,17 @@
         {
           "method": "POST",
           "path": "/finance/transactions/{transaction}/void",
-          "request": { "reason": "Pembayaran dibatalkan" },
+          "request": {
+            "reason": "Pembayaran dibatalkan"
+          },
           "response_200": {
             "success": true,
             "message": "Transaksi berhasil di-void",
-            "data": { "id": "uuid", "status": "void", "voided_at": "2026-10-17T10:00:00.000000Z" }
+            "data": {
+              "id": "uuid",
+              "status": "void",
+              "voided_at": "2026-10-17T10:00:00.000000Z"
+            }
           },
           "notes": "Hanya transaksi posted yang dapat di-void. Record transaksi tetap tersimpan dengan status void; saldo akun dihitung ulang."
         },
@@ -2698,7 +2910,12 @@
           "response_201": {
             "success": true,
             "message": "Customer payment berhasil dibuat",
-            "data": { "id": "uuid", "payment_number": "PAY-2026-001", "status": "paid", "amount": 500000 }
+            "data": {
+              "id": "uuid",
+              "payment_number": "PAY-2026-001",
+              "status": "paid",
+              "amount": 500000
+            }
           },
           "notes": "Status paid akan otomatis membuat finance transaction direction=in dan menambah saldo akun. Status pending tidak memengaruhi saldo."
         },
@@ -2719,7 +2936,12 @@
           "response_201": {
             "success": true,
             "message": "Pembayaran vendor berhasil dibuat",
-            "data": { "id": "uuid", "payment_number": "VP-2026-001", "status": "paid", "total_paid": 300000 }
+            "data": {
+              "id": "uuid",
+              "payment_number": "VP-2026-001",
+              "status": "paid",
+              "total_paid": 300000
+            }
           },
           "notes": "Status paid akan otomatis membuat finance transaction direction=out dan mengurangi saldo akun. Status unpaid tidak memengaruhi saldo."
         }
@@ -2797,8 +3019,15 @@
                   "user_id": "uuid",
                   "product_name": "Kain Fleece 330gsm",
                   "warehouse_name": "Gudang Utama",
-                  "product": { "id": "uuid", "product_name": "Kain Fleece 330gsm" },
-                  "warehouse": { "id": "uuid", "name": "Gudang Utama", "code": "WH-01" },
+                  "product": {
+                    "id": "uuid",
+                    "product_name": "Kain Fleece 330gsm"
+                  },
+                  "warehouse": {
+                    "id": "uuid",
+                    "name": "Gudang Utama",
+                    "code": "WH-01"
+                  },
                   "created_at": "2026-10-19T03:24:30.000000Z",
                   "updated_at": "2026-10-19T03:24:30.000000Z"
                 }
@@ -2832,8 +3061,16 @@
               "reference_number": "ADJ-2026-001",
               "description": "Penyesuaian manual",
               "created_at": "19 October 2026, 10:00",
-              "product": { "id": "uuid", "name": "Kain Fleece 330gsm", "unit": "MTR" },
-              "warehouse": { "id": "uuid", "name": "Gudang Utama", "code": "WH-01" },
+              "product": {
+                "id": "uuid",
+                "name": "Kain Fleece 330gsm",
+                "unit": "MTR"
+              },
+              "warehouse": {
+                "id": "uuid",
+                "name": "Gudang Utama",
+                "code": "WH-01"
+              },
               "document_type": "Stock Opname",
               "reference_details": null
             }
@@ -2865,18 +3102,32 @@
               "reference_number": "SO-2026-001",
               "description": "Pengiriman barang",
               "created_at": "19 October 2026, 10:00",
-              "product": { "id": "uuid", "name": "Kain Fleece 330gsm", "unit": "MTR" },
-              "warehouse": { "id": "uuid", "name": "Gudang Utama", "code": "WH-01" },
+              "product": {
+                "id": "uuid",
+                "name": "Kain Fleece 330gsm",
+                "unit": "MTR"
+              },
+              "warehouse": {
+                "id": "uuid",
+                "name": "Gudang Utama",
+                "code": "WH-01"
+              },
               "document_type": "Sales Delivery",
               "reference_details": null
             }
           },
-          "response_404": { "success": false, "message": "Pergerakan stok tidak ditemukan" }
+          "response_404": {
+            "success": false,
+            "message": "Pergerakan stok tidak ditemukan"
+          }
         },
         {
           "method": "PUT|PATCH",
           "path": "/inventory/stock-movements/{stockMovement}",
-          "request": { "quantity": 60, "description": "Koreksi jumlah" },
+          "request": {
+            "quantity": 60,
+            "description": "Koreksi jumlah"
+          },
           "response_200": {
             "success": true,
             "message": "Pergerakan stok berhasil diperbarui",
@@ -2889,8 +3140,16 @@
               "reference_number": "ADJ-2026-001",
               "description": "Koreksi jumlah",
               "created_at": "19 October 2026, 10:00",
-              "product": { "id": "uuid", "name": "Kain Fleece 330gsm", "unit": "MTR" },
-              "warehouse": { "id": "uuid", "name": "Gudang Utama", "code": "WH-01" },
+              "product": {
+                "id": "uuid",
+                "name": "Kain Fleece 330gsm",
+                "unit": "MTR"
+              },
+              "warehouse": {
+                "id": "uuid",
+                "name": "Gudang Utama",
+                "code": "WH-01"
+              },
               "document_type": "Stock Opname",
               "reference_details": null
             }
@@ -2906,7 +3165,10 @@
             "referenceable_type": "sometimes|string"
           },
           "notes": "Update hanya mengubah field movement; stock_before/stock_after dan product.stock_level TIDAK dihitung ulang.",
-          "response_404": { "success": false, "message": "Pergerakan stok tidak ditemukan" }
+          "response_404": {
+            "success": false,
+            "message": "Pergerakan stok tidak ditemukan"
+          }
         },
         {
           "method": "DELETE",
@@ -2916,7 +3178,10 @@
             "message": "Pergerakan stok berhasil dihapus"
           },
           "notes": "Delete tidak mengembalikan (revert) product.stock_level.",
-          "response_404": { "success": false, "message": "Pergerakan stok tidak ditemukan" }
+          "response_404": {
+            "success": false,
+            "message": "Pergerakan stok tidak ditemukan"
+          }
         },
         {
           "method": "GET",
@@ -2939,12 +3204,21 @@
                   "opname_date": "2026-10-19",
                   "status": "Completed",
                   "notes": "Opname bulanan gudang utama",
-                  "warehouse": { "id": "uuid", "name": "Gudang Utama" },
-                  "created_by": { "id": "uuid", "email": "admin@example.com" },
+                  "warehouse": {
+                    "id": "uuid",
+                    "name": "Gudang Utama"
+                  },
+                  "created_by": {
+                    "id": "uuid",
+                    "email": "admin@example.com"
+                  },
                   "items": [
                     {
                       "id": "uuid",
-                      "product": { "id": "uuid", "name": "Kain Fleece 330gsm" },
+                      "product": {
+                        "id": "uuid",
+                        "name": "Kain Fleece 330gsm"
+                      },
                       "system_qty": 140,
                       "physical_qty": 135,
                       "difference_qty": -5,
@@ -2991,12 +3265,21 @@
               "opname_date": "2026-10-19",
               "status": "Draft",
               "notes": "Opname bulanan gudang utama",
-              "warehouse": { "id": "uuid", "name": "Gudang Utama" },
-              "created_by": { "id": "uuid", "email": "admin@example.com" },
+              "warehouse": {
+                "id": "uuid",
+                "name": "Gudang Utama"
+              },
+              "created_by": {
+                "id": "uuid",
+                "email": "admin@example.com"
+              },
               "items": [
                 {
                   "id": "uuid",
-                  "product": { "id": "uuid", "name": "Kain Fleece 330gsm" },
+                  "product": {
+                    "id": "uuid",
+                    "name": "Kain Fleece 330gsm"
+                  },
                   "system_qty": 140,
                   "physical_qty": 135,
                   "difference_qty": -5,
@@ -3033,12 +3316,21 @@
               "opname_date": "2026-10-19",
               "status": "Completed",
               "notes": "Opname bulanan gudang utama",
-              "warehouse": { "id": "uuid", "name": "Gudang Utama" },
-              "created_by": { "id": "uuid", "email": "admin@example.com" },
+              "warehouse": {
+                "id": "uuid",
+                "name": "Gudang Utama"
+              },
+              "created_by": {
+                "id": "uuid",
+                "email": "admin@example.com"
+              },
               "items": [
                 {
                   "id": "uuid",
-                  "product": { "id": "uuid", "name": "Kain Fleece 330gsm" },
+                  "product": {
+                    "id": "uuid",
+                    "name": "Kain Fleece 330gsm"
+                  },
                   "system_qty": 140,
                   "physical_qty": 135,
                   "difference_qty": -5,
@@ -3049,7 +3341,10 @@
               "updated_at": "19 October 2026, 10:00"
             }
           },
-          "response_404": { "success": false, "message": "Stock opname tidak ditemukan" }
+          "response_404": {
+            "success": false,
+            "message": "Stock opname tidak ditemukan"
+          }
         },
         {
           "method": "PUT|PATCH",
@@ -3074,12 +3369,21 @@
               "opname_date": "2026-10-19",
               "status": "Completed",
               "notes": "Opname disetujui",
-              "warehouse": { "id": "uuid", "name": "Gudang Utama" },
-              "created_by": { "id": "uuid", "email": "admin@example.com" },
+              "warehouse": {
+                "id": "uuid",
+                "name": "Gudang Utama"
+              },
+              "created_by": {
+                "id": "uuid",
+                "email": "admin@example.com"
+              },
               "items": [
                 {
                   "id": "uuid",
-                  "product": { "id": "uuid", "name": "Kain Fleece 330gsm" },
+                  "product": {
+                    "id": "uuid",
+                    "name": "Kain Fleece 330gsm"
+                  },
                   "system_qty": 140,
                   "physical_qty": 138,
                   "difference_qty": -2,
@@ -3103,7 +3407,10 @@
             "items.*.notes": "nullable|string|max:255"
           },
           "business_rule": "Jika items dikirim, seluruh item lama dihapus lalu diganti item baru (replace). system_qty dan difference_qty selalu dihitung ulang backend. Setiap update men-sinkronkan ulang adjustment stock movements; jika status menjadi 'Completed' maka movement selisih dibuat, jika bukan 'Completed' movement opname dihapus.",
-          "response_404": { "success": false, "message": "Stock opname tidak ditemukan" }
+          "response_404": {
+            "success": false,
+            "message": "Stock opname tidak ditemukan"
+          }
         },
         {
           "method": "DELETE",
@@ -3112,9 +3419,1572 @@
             "success": true,
             "message": "Stock opname berhasil dihapus"
           },
-          "response_404": { "success": false, "message": "Stock opname tidak ditemukan" }
+          "response_404": {
+            "success": false,
+            "message": "Stock opname tidak ditemukan"
+          }
         }
       ]
+    },
+    {
+      "name": "Fleet Profiler",
+      "description": "Modul studio armada/bin-packing. Endpoint workspace/import & GET /profiles/{id} mengembalikan shape frontend langsung (FleetWorkspace/FleetProfile), tanpa envelope success/data. FleetProfile menyertakan field 'id' (UUID) untuk keperluan endpoint detail/predictions; Zod schema frontend mengabaikan key tambahan saat impor.",
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/fleet-profiler/workspace",
+          "query": {},
+          "response_200": {
+            "profile": {
+              "id": "01a1cdc5-762c-72dc-a01a-ee550d506a28",
+              "spk_number": "SPK-2026-10-001",
+              "container": {
+                "fleet_id": "FLEET-001",
+                "name": "Pickup Gran Max Standard",
+                "dimensions": {
+                  "length_cm": 200,
+                  "width_cm": 130,
+                  "height_cm": 120
+                },
+                "volume_m3": 3.12
+              },
+              "items": [
+                {
+                  "box_id": "BOX-SD-001",
+                  "name": "Kardus Kecil",
+                  "dimensions": {
+                    "length_cm": 40,
+                    "width_cm": 30,
+                    "height_cm": 25
+                  },
+                  "allow_rotation": true,
+                  "quantity": 1
+                },
+                {
+                  "box_id": "BOX-SD-002",
+                  "name": "Kardus Sedang",
+                  "dimensions": {
+                    "length_cm": 60,
+                    "width_cm": 40,
+                    "height_cm": 40
+                  },
+                  "allow_rotation": true,
+                  "quantity": 1
+                },
+                {
+                  "box_id": "BOX-SD-003",
+                  "name": "Kardus Besar",
+                  "dimensions": {
+                    "length_cm": 80,
+                    "width_cm": 60,
+                    "height_cm": 50
+                  },
+                  "allow_rotation": true,
+                  "quantity": 1
+                },
+                {
+                  "box_id": "BOX-SD-004",
+                  "name": "Pallet Box",
+                  "dimensions": {
+                    "length_cm": 100,
+                    "width_cm": 80,
+                    "height_cm": 80
+                  },
+                  "allow_rotation": true,
+                  "quantity": 1
+                }
+              ]
+            },
+            "fleets": [
+              {
+                "fleet_id": "FLEET-001",
+                "name": "Pickup Gran Max Standard",
+                "dimensions": {
+                  "length_cm": 200,
+                  "width_cm": 130,
+                  "height_cm": 120
+                },
+                "volume_m3": 3.12
+              }
+            ]
+          },
+          "response_401": {
+            "message": "Unauthenticated."
+          },
+          "notes": "Jika user belum punya data, mengembalikan seed default (FLEET-001 + SPK-2026-10-001 + BOX-SD-001..004) tanpa menyimpan ke DB."
+        },
+        {
+          "method": "PUT",
+          "path": "/fleet-profiler/workspace",
+          "request": {
+            "profile": {
+              "id": "01a1cdc5-762c-72dc-a01a-ee550d506a28",
+              "spk_number": "SPK-2026-10-001",
+              "container": {
+                "fleet_id": "FLEET-001",
+                "name": "Pickup Gran Max Standard",
+                "dimensions": {
+                  "length_cm": 200,
+                  "width_cm": 130,
+                  "height_cm": 120
+                },
+                "volume_m3": 3.12
+              },
+              "items": [
+                {
+                  "box_id": "BOX-SD-001",
+                  "name": "Kardus Kecil",
+                  "dimensions": {
+                    "length_cm": 40,
+                    "width_cm": 30,
+                    "height_cm": 25
+                  },
+                  "allow_rotation": true,
+                  "quantity": 1
+                },
+                {
+                  "box_id": "BOX-SD-002",
+                  "name": "Kardus Sedang",
+                  "dimensions": {
+                    "length_cm": 60,
+                    "width_cm": 40,
+                    "height_cm": 40
+                  },
+                  "allow_rotation": true,
+                  "quantity": 1
+                },
+                {
+                  "box_id": "BOX-SD-003",
+                  "name": "Kardus Besar",
+                  "dimensions": {
+                    "length_cm": 80,
+                    "width_cm": 60,
+                    "height_cm": 50
+                  },
+                  "allow_rotation": true,
+                  "quantity": 1
+                },
+                {
+                  "box_id": "BOX-SD-004",
+                  "name": "Pallet Box",
+                  "dimensions": {
+                    "length_cm": 100,
+                    "width_cm": 80,
+                    "height_cm": 80
+                  },
+                  "allow_rotation": true,
+                  "quantity": 1
+                }
+              ]
+            },
+            "fleets": [
+              {
+                "fleet_id": "FLEET-001",
+                "name": "Pickup Gran Max Standard",
+                "dimensions": {
+                  "length_cm": 200,
+                  "width_cm": 130,
+                  "height_cm": 120
+                },
+                "volume_m3": 3.12
+              }
+            ]
+          },
+          "response_200": {
+            "profile": {
+              "id": "01a1cdc5-762c-72dc-a01a-ee550d506a28",
+              "spk_number": "SPK-2026-10-001",
+              "container": {
+                "fleet_id": "FLEET-001",
+                "name": "Pickup Gran Max Standard",
+                "dimensions": {
+                  "length_cm": 200,
+                  "width_cm": 130,
+                  "height_cm": 120
+                },
+                "volume_m3": 3.12
+              },
+              "items": [
+                {
+                  "box_id": "BOX-SD-001",
+                  "name": "Kardus Kecil",
+                  "dimensions": {
+                    "length_cm": 40,
+                    "width_cm": 30,
+                    "height_cm": 25
+                  },
+                  "allow_rotation": true,
+                  "quantity": 1
+                },
+                {
+                  "box_id": "BOX-SD-002",
+                  "name": "Kardus Sedang",
+                  "dimensions": {
+                    "length_cm": 60,
+                    "width_cm": 40,
+                    "height_cm": 40
+                  },
+                  "allow_rotation": true,
+                  "quantity": 1
+                },
+                {
+                  "box_id": "BOX-SD-003",
+                  "name": "Kardus Besar",
+                  "dimensions": {
+                    "length_cm": 80,
+                    "width_cm": 60,
+                    "height_cm": 50
+                  },
+                  "allow_rotation": true,
+                  "quantity": 1
+                },
+                {
+                  "box_id": "BOX-SD-004",
+                  "name": "Pallet Box",
+                  "dimensions": {
+                    "length_cm": 100,
+                    "width_cm": 80,
+                    "height_cm": 80
+                  },
+                  "allow_rotation": true,
+                  "quantity": 1
+                }
+              ]
+            },
+            "fleets": [
+              {
+                "fleet_id": "FLEET-001",
+                "name": "Pickup Gran Max Standard",
+                "dimensions": {
+                  "length_cm": 200,
+                  "width_cm": 130,
+                  "height_cm": 120
+                },
+                "volume_m3": 3.12
+              }
+            ]
+          },
+          "response_401": {
+            "message": "Unauthenticated."
+          },
+          "response_422": {
+            "message": "The given data was invalid.",
+            "errors": {
+              "profile.container.fleet_id": [
+                "profile.container.fleet_id \"FLEET-404\" harus ada di dalam fleets."
+              ]
+            }
+          },
+          "validation": {
+            "fleets": "required|array|max:100",
+            "fleets.*.fleet_id": "required|string|max:80",
+            "fleets.*.name": "required|string|max:150",
+            "fleets.*.dimensions.*_cm": "required|numeric|gt:0|lte:10000",
+            "profile.spk_number": "required|string|max:80",
+            "profile.container": "required|array (Fleet object lengkap)",
+            "profile.container.fleet_id": "required|harus ada di fleets",
+            "profile.items": "array|max:500 (box_id unik per profile)"
+          },
+          "notes": "Upsert fleets + profile + items dalam satu transaksi (pengganti Simpan Lokal). Response = FleetWorkspace ternormalisasi."
+        },
+        {
+          "method": "POST",
+          "path": "/fleet-profiler/workspace/import",
+          "request": {
+            "spk_number": "SPK-2026-10-001",
+            "container": {
+              "fleet_id": "FLEET-001",
+              "name": "Pickup Gran Max Standard",
+              "dimensions": {
+                "length_cm": 200,
+                "width_cm": 130,
+                "height_cm": 120
+              },
+              "volume_m3": 3.12
+            },
+            "items": [
+              {
+                "box_id": "BOX-SD-001",
+                "name": "Kardus Kecil",
+                "dimensions": {
+                  "length_cm": 40,
+                  "width_cm": 30,
+                  "height_cm": 25
+                },
+                "allow_rotation": true,
+                "quantity": 1
+              },
+              {
+                "box_id": "BOX-SD-002",
+                "name": "Kardus Sedang",
+                "dimensions": {
+                  "length_cm": 60,
+                  "width_cm": 40,
+                  "height_cm": 40
+                },
+                "allow_rotation": true,
+                "quantity": 1
+              }
+            ]
+          },
+          "alt_request_workspace": {
+            "profile": {
+              "spk_number": "SPK-IMP",
+              "container": {
+                "fleet_id": "FLEET-001",
+                "name": "Pickup Gran Max Standard",
+                "dimensions": {
+                  "length_cm": 200,
+                  "width_cm": 130,
+                  "height_cm": 120
+                },
+                "volume_m3": 3.12
+              },
+              "items": []
+            },
+            "fleets": [
+              {
+                "fleet_id": "FLEET-001",
+                "name": "Pickup Gran Max Standard",
+                "dimensions": {
+                  "length_cm": 200,
+                  "width_cm": 130,
+                  "height_cm": 120
+                },
+                "volume_m3": 3.12
+              }
+            ]
+          },
+          "response_200": {
+            "profile": {
+              "spk_number": "SPK-IMP",
+              "container": {
+                "fleet_id": "FLEET-001",
+                "name": "Pickup Gran Max Standard",
+                "dimensions": {
+                  "length_cm": 200,
+                  "width_cm": 130,
+                  "height_cm": 120
+                },
+                "volume_m3": 3.12
+              },
+              "items": []
+            },
+            "fleets": [
+              {
+                "fleet_id": "FLEET-001",
+                "name": "Pickup Gran Max Standard",
+                "dimensions": {
+                  "length_cm": 200,
+                  "width_cm": 130,
+                  "height_cm": 120
+                },
+                "volume_m3": 3.12
+              }
+            ]
+          },
+          "response_401": {
+            "message": "Unauthenticated."
+          },
+          "response_413": {
+            "success": false,
+            "message": "Payload impor melebihi batas 1 MB."
+          },
+          "response_422": {
+            "success": false,
+            "message": "Validasi payload impor gagal.",
+            "errors": {
+              "spk_number": [
+                "The spk number field is required."
+              ]
+            }
+          },
+          "notes": "Body = JSON impor: FleetProfile {spk_number,container,items} ATAU FleetWorkspace {profile,fleets}. Maks 1 MB. Tidak menyimpan ke DB; response = FleetWorkspace ternormalisasi (profile tanpa 'id')."
+        },
+        {
+          "method": "GET",
+          "path": "/fleet-profiler/fleets",
+          "query": {
+            "search": "Gran"
+          },
+          "response_200": {
+            "success": true,
+            "message": "Daftar armada berhasil diambil",
+            "data": [
+              {
+                "fleet_id": "FLEET-001",
+                "name": "Pickup Gran Max Standard",
+                "dimensions": {
+                  "length_cm": 200,
+                  "width_cm": 130,
+                  "height_cm": 120
+                },
+                "volume_m3": 3.12
+              }
+            ],
+            "meta": {
+              "total": 1,
+              "max": 100
+            }
+          },
+          "response_401": {
+            "message": "Unauthenticated."
+          },
+          "notes": "?search= filter fleet_id/name (LIKE). Maks 100 armada per user."
+        },
+        {
+          "method": "POST",
+          "path": "/fleet-profiler/fleets",
+          "request": {
+            "fleet_id": "FLEET-001",
+            "name": "Pickup Gran Max Standard",
+            "dimensions": {
+              "length_cm": 200,
+              "width_cm": 130,
+              "height_cm": 120
+            }
+          },
+          "response_201": {
+            "success": true,
+            "message": "Armada berhasil dibuat",
+            "data": {
+              "fleet_id": "FLEET-001",
+              "name": "Pickup Gran Max Standard",
+              "dimensions": {
+                "length_cm": 200,
+                "width_cm": 130,
+                "height_cm": 120
+              },
+              "volume_m3": 3.12
+            }
+          },
+          "response_401": {
+            "message": "Unauthenticated."
+          },
+          "response_422": {
+            "message": "The fleet id has already been taken.",
+            "errors": {
+              "fleet_id": [
+                "The fleet id has already been taken."
+              ]
+            }
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/fleet-profiler/fleets/{fleet_id}",
+          "response_200": {
+            "success": true,
+            "message": "Detail armada berhasil diambil",
+            "data": {
+              "fleet_id": "FLEET-001",
+              "name": "Pickup Gran Max Standard",
+              "dimensions": {
+                "length_cm": 200,
+                "width_cm": 130,
+                "height_cm": 120
+              },
+              "volume_m3": 3.12
+            }
+          },
+          "response_401": {
+            "message": "Unauthenticated."
+          },
+          "response_404": {
+            "success": false,
+            "message": "Armada tidak ditemukan"
+          }
+        },
+        {
+          "method": "PUT",
+          "path": "/fleet-profiler/fleets/{fleet_id}",
+          "request": {
+            "name": "Pickup Gran Max Custom",
+            "dimensions": {
+              "length_cm": 210,
+              "width_cm": 140,
+              "height_cm": 130
+            }
+          },
+          "response_200": {
+            "success": true,
+            "message": "Armada berhasil diperbarui",
+            "data": {
+              "fleet_id": "FLEET-001",
+              "name": "Pickup Gran Max Custom",
+              "dimensions": {
+                "length_cm": 200,
+                "width_cm": 130,
+                "height_cm": 120
+              },
+              "volume_m3": 3.12
+            }
+          },
+          "response_401": {
+            "message": "Unauthenticated."
+          },
+          "notes": "fleet_id immutable (PK bisnis). PATCH juga didukung."
+        },
+        {
+          "method": "DELETE",
+          "path": "/fleet-profiler/fleets/{fleet_id}",
+          "response_200": {
+            "success": true,
+            "message": "Armada berhasil dihapus"
+          },
+          "response_401": {
+            "message": "Unauthenticated."
+          },
+          "response_404": {
+            "success": false,
+            "message": "Armada tidak ditemukan"
+          },
+          "response_409": {
+            "success": false,
+            "message": "Armada FLEET-001 masih digunakan sebagai container pada profil: SPK-2026-10-001. Ganti container profil terlebih dahulu.",
+            "errors": {
+              "fleet_id": [
+                "Armada sedang dipakai sebagai container profile aktif."
+              ]
+            }
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/fleet-profiler/profiles",
+          "query": {
+            "search": "SPK",
+            "per_page": 15
+          },
+          "response_200": {
+            "success": true,
+            "message": "Daftar profil berhasil diambil",
+            "data": [
+              {
+                "id": "01a1cdc5-762c-72dc-a01a-ee550d506a28",
+                "spk_number": "SPK-2026-10-001",
+                "container": {
+                  "fleet_id": "FLEET-001",
+                  "name": "Pickup Gran Max Standard",
+                  "dimensions": {
+                    "length_cm": 200,
+                    "width_cm": 130,
+                    "height_cm": 120
+                  },
+                  "volume_m3": 3.12
+                },
+                "items": [
+                  {
+                    "box_id": "BOX-SD-001",
+                    "name": "Kardus Kecil",
+                    "dimensions": {
+                      "length_cm": 40,
+                      "width_cm": 30,
+                      "height_cm": 25
+                    },
+                    "allow_rotation": true,
+                    "quantity": 1
+                  },
+                  {
+                    "box_id": "BOX-SD-002",
+                    "name": "Kardus Sedang",
+                    "dimensions": {
+                      "length_cm": 60,
+                      "width_cm": 40,
+                      "height_cm": 40
+                    },
+                    "allow_rotation": true,
+                    "quantity": 1
+                  },
+                  {
+                    "box_id": "BOX-SD-003",
+                    "name": "Kardus Besar",
+                    "dimensions": {
+                      "length_cm": 80,
+                      "width_cm": 60,
+                      "height_cm": 50
+                    },
+                    "allow_rotation": true,
+                    "quantity": 1
+                  },
+                  {
+                    "box_id": "BOX-SD-004",
+                    "name": "Pallet Box",
+                    "dimensions": {
+                      "length_cm": 100,
+                      "width_cm": 80,
+                      "height_cm": 80
+                    },
+                    "allow_rotation": true,
+                    "quantity": 1
+                  }
+                ]
+              }
+            ],
+            "meta": {
+              "total": 1,
+              "per_page": 15,
+              "current_page": 1,
+              "last_page": 1
+            }
+          },
+          "response_401": {
+            "message": "Unauthenticated."
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/fleet-profiler/profiles",
+          "request": {
+            "spk_number": "SPK-2026-10-001",
+            "container_id": "FLEET-001",
+            "items": [
+              {
+                "box_id": "BOX-SD-001",
+                "name": "Kardus Kecil",
+                "dimensions": {
+                  "length_cm": 40,
+                  "width_cm": 30,
+                  "height_cm": 25
+                },
+                "allow_rotation": true,
+                "quantity": 1
+              },
+              {
+                "box_id": "BOX-SD-002",
+                "name": "Kardus Sedang",
+                "dimensions": {
+                  "length_cm": 60,
+                  "width_cm": 40,
+                  "height_cm": 40
+                },
+                "allow_rotation": true,
+                "quantity": 1
+              }
+            ]
+          },
+          "response_201": {
+            "success": true,
+            "message": "Profil berhasil dibuat",
+            "data": {
+              "id": "01a1cdc5-762c-72dc-a01a-ee550d506a28",
+              "spk_number": "SPK-2026-10-001",
+              "container": {
+                "fleet_id": "FLEET-001",
+                "name": "Pickup Gran Max Standard",
+                "dimensions": {
+                  "length_cm": 200,
+                  "width_cm": 130,
+                  "height_cm": 120
+                },
+                "volume_m3": 3.12
+              },
+              "items": [
+                {
+                  "box_id": "BOX-SD-001",
+                  "name": "Kardus Kecil",
+                  "dimensions": {
+                    "length_cm": 40,
+                    "width_cm": 30,
+                    "height_cm": 25
+                  },
+                  "allow_rotation": true,
+                  "quantity": 1
+                },
+                {
+                  "box_id": "BOX-SD-002",
+                  "name": "Kardus Sedang",
+                  "dimensions": {
+                    "length_cm": 60,
+                    "width_cm": 40,
+                    "height_cm": 40
+                  },
+                  "allow_rotation": true,
+                  "quantity": 1
+                },
+                {
+                  "box_id": "BOX-SD-003",
+                  "name": "Kardus Besar",
+                  "dimensions": {
+                    "length_cm": 80,
+                    "width_cm": 60,
+                    "height_cm": 50
+                  },
+                  "allow_rotation": true,
+                  "quantity": 1
+                },
+                {
+                  "box_id": "BOX-SD-004",
+                  "name": "Pallet Box",
+                  "dimensions": {
+                    "length_cm": 100,
+                    "width_cm": 80,
+                    "height_cm": 80
+                  },
+                  "allow_rotation": true,
+                  "quantity": 1
+                }
+              ]
+            }
+          },
+          "response_401": {
+            "message": "Unauthenticated."
+          },
+          "response_422": {
+            "message": "The selected container id is invalid.",
+            "errors": {
+              "container_id": [
+                "The selected container id is invalid."
+              ]
+            }
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/fleet-profiler/profiles/{id}",
+          "response_200": {
+            "id": "01a1cdc5-762c-72dc-a01a-ee550d506a28",
+            "spk_number": "SPK-2026-10-001",
+            "container": {
+              "fleet_id": "FLEET-001",
+              "name": "Pickup Gran Max Standard",
+              "dimensions": {
+                "length_cm": 200,
+                "width_cm": 130,
+                "height_cm": 120
+              },
+              "volume_m3": 3.12
+            },
+            "items": [
+              {
+                "box_id": "BOX-SD-001",
+                "name": "Kardus Kecil",
+                "dimensions": {
+                  "length_cm": 40,
+                  "width_cm": 30,
+                  "height_cm": 25
+                },
+                "allow_rotation": true,
+                "quantity": 1
+              },
+              {
+                "box_id": "BOX-SD-002",
+                "name": "Kardus Sedang",
+                "dimensions": {
+                  "length_cm": 60,
+                  "width_cm": 40,
+                  "height_cm": 40
+                },
+                "allow_rotation": true,
+                "quantity": 1
+              },
+              {
+                "box_id": "BOX-SD-003",
+                "name": "Kardus Besar",
+                "dimensions": {
+                  "length_cm": 80,
+                  "width_cm": 60,
+                  "height_cm": 50
+                },
+                "allow_rotation": true,
+                "quantity": 1
+              },
+              {
+                "box_id": "BOX-SD-004",
+                "name": "Pallet Box",
+                "dimensions": {
+                  "length_cm": 100,
+                  "width_cm": 80,
+                  "height_cm": 80
+                },
+                "allow_rotation": true,
+                "quantity": 1
+              }
+            ]
+          },
+          "response_401": {
+            "message": "Unauthenticated."
+          },
+          "response_404": {
+            "success": false,
+            "message": "Profil tidak ditemukan"
+          },
+          "notes": "Return shape FleetProfile langsung (tanpa envelope) agar kompatibel fitur ekspor JSON. {id} = UUID profile."
+        },
+        {
+          "method": "PUT",
+          "path": "/fleet-profiler/profiles/{id}",
+          "request": {
+            "container_id": "FLEET-002",
+            "items": [
+              {
+                "box_id": "BOX-SD-001",
+                "name": "Kardus Kecil",
+                "dimensions": {
+                  "length_cm": 40,
+                  "width_cm": 30,
+                  "height_cm": 25
+                },
+                "allow_rotation": true,
+                "quantity": 1
+              }
+            ]
+          },
+          "response_200": {
+            "success": true,
+            "message": "Profil berhasil diperbarui",
+            "data": {
+              "id": "01a1cdc5-762c-72dc-a01a-ee550d506a28",
+              "spk_number": "SPK-2026-10-001",
+              "container": {
+                "fleet_id": "FLEET-001",
+                "name": "Pickup Gran Max Standard",
+                "dimensions": {
+                  "length_cm": 200,
+                  "width_cm": 130,
+                  "height_cm": 120
+                },
+                "volume_m3": 3.12
+              },
+              "items": [
+                {
+                  "box_id": "BOX-SD-001",
+                  "name": "Kardus Kecil",
+                  "dimensions": {
+                    "length_cm": 40,
+                    "width_cm": 30,
+                    "height_cm": 25
+                  },
+                  "allow_rotation": true,
+                  "quantity": 1
+                },
+                {
+                  "box_id": "BOX-SD-002",
+                  "name": "Kardus Sedang",
+                  "dimensions": {
+                    "length_cm": 60,
+                    "width_cm": 40,
+                    "height_cm": 40
+                  },
+                  "allow_rotation": true,
+                  "quantity": 1
+                },
+                {
+                  "box_id": "BOX-SD-003",
+                  "name": "Kardus Besar",
+                  "dimensions": {
+                    "length_cm": 80,
+                    "width_cm": 60,
+                    "height_cm": 50
+                  },
+                  "allow_rotation": true,
+                  "quantity": 1
+                },
+                {
+                  "box_id": "BOX-SD-004",
+                  "name": "Pallet Box",
+                  "dimensions": {
+                    "length_cm": 100,
+                    "width_cm": 80,
+                    "height_cm": 80
+                  },
+                  "allow_rotation": true,
+                  "quantity": 1
+                }
+              ]
+            }
+          },
+          "response_401": {
+            "message": "Unauthenticated."
+          },
+          "notes": "items direplace penuh bila dikirim. PATCH juga didukung."
+        },
+        {
+          "method": "DELETE",
+          "path": "/fleet-profiler/profiles/{id}",
+          "response_200": {
+            "success": true,
+            "message": "Profil berhasil dihapus"
+          },
+          "response_401": {
+            "message": "Unauthenticated."
+          },
+          "response_404": {
+            "success": false,
+            "message": "Profil tidak ditemukan"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/fleet-profiler/profiles/{id}/predictions",
+          "query": {
+            "per_page": 15
+          },
+          "response_200": {
+            "success": true,
+            "message": "Riwayat prediksi berhasil diambil",
+            "data": [
+              {
+                "id": "01a1cdc5-7649-70a0-8855-425eb255232f",
+                "mode": "hardcoded-demo",
+                "spk_number": "SPK-2026-10-001",
+                "created_at": "2026-11-12T03:20:32+00:00",
+                "payload": {
+                  "mode": "hardcoded-demo",
+                  "spk_number": "SPK-2026-10-001",
+                  "container": {
+                    "fleet_id": "FLEET-001",
+                    "name": "Pickup Gran Max Standard",
+                    "dimensions": {
+                      "length_cm": 200,
+                      "width_cm": 130,
+                      "height_cm": 120
+                    },
+                    "volume_m3": 3.12
+                  },
+                  "placements": [
+                    {
+                      "box": {
+                        "box_id": "BOX-SD-001",
+                        "name": "Kardus Kecil",
+                        "dimensions": {
+                          "length_cm": 40,
+                          "width_cm": 30,
+                          "height_cm": 25
+                        },
+                        "allow_rotation": true,
+                        "quantity": 1
+                      },
+                      "order": 1,
+                      "layer": 1,
+                      "position_cm": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                      }
+                    },
+                    {
+                      "box": {
+                        "box_id": "BOX-SD-002",
+                        "name": "Kardus Sedang",
+                        "dimensions": {
+                          "length_cm": 60,
+                          "width_cm": 40,
+                          "height_cm": 40
+                        },
+                        "allow_rotation": true,
+                        "quantity": 1
+                      },
+                      "order": 2,
+                      "layer": 1,
+                      "position_cm": {
+                        "x": 40,
+                        "y": 0,
+                        "z": 0
+                      }
+                    },
+                    {
+                      "box": {
+                        "box_id": "BOX-SD-003",
+                        "name": "Kardus Besar",
+                        "dimensions": {
+                          "length_cm": 80,
+                          "width_cm": 60,
+                          "height_cm": 50
+                        },
+                        "allow_rotation": true,
+                        "quantity": 1
+                      },
+                      "order": 3,
+                      "layer": 1,
+                      "position_cm": {
+                        "x": 80,
+                        "y": 0,
+                        "z": 0
+                      }
+                    },
+                    {
+                      "box": {
+                        "box_id": "BOX-SD-004",
+                        "name": "Pallet Box",
+                        "dimensions": {
+                          "length_cm": 100,
+                          "width_cm": 80,
+                          "height_cm": 80
+                        },
+                        "allow_rotation": true,
+                        "quantity": 1
+                      },
+                      "order": 4,
+                      "layer": 1,
+                      "position_cm": {
+                        "x": 120,
+                        "y": 0,
+                        "z": 0
+                      }
+                    }
+                  ]
+                }
+              }
+            ],
+            "meta": {
+              "total": 1,
+              "per_page": 15,
+              "current_page": 1,
+              "last_page": 1
+            }
+          },
+          "response_401": {
+            "message": "Unauthenticated."
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/fleet-profiler/profiles/{id}/predictions",
+          "request": {
+            "mode": "hardcoded-demo",
+            "spk_number": "SPK-2026-10-001",
+            "container": {
+              "fleet_id": "FLEET-001",
+              "name": "Pickup Gran Max Standard",
+              "dimensions": {
+                "length_cm": 200,
+                "width_cm": 130,
+                "height_cm": 120
+              },
+              "volume_m3": 3.12
+            },
+            "placements": [
+              {
+                "box": {
+                  "box_id": "BOX-SD-001",
+                  "name": "Kardus Kecil",
+                  "dimensions": {
+                    "length_cm": 40,
+                    "width_cm": 30,
+                    "height_cm": 25
+                  },
+                  "allow_rotation": true,
+                  "quantity": 1
+                },
+                "order": 1,
+                "layer": 1,
+                "position_cm": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "box": {
+                  "box_id": "BOX-SD-002",
+                  "name": "Kardus Sedang",
+                  "dimensions": {
+                    "length_cm": 60,
+                    "width_cm": 40,
+                    "height_cm": 40
+                  },
+                  "allow_rotation": true,
+                  "quantity": 1
+                },
+                "order": 2,
+                "layer": 1,
+                "position_cm": {
+                  "x": 40,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "box": {
+                  "box_id": "BOX-SD-003",
+                  "name": "Kardus Besar",
+                  "dimensions": {
+                    "length_cm": 80,
+                    "width_cm": 60,
+                    "height_cm": 50
+                  },
+                  "allow_rotation": true,
+                  "quantity": 1
+                },
+                "order": 3,
+                "layer": 1,
+                "position_cm": {
+                  "x": 80,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "box": {
+                  "box_id": "BOX-SD-004",
+                  "name": "Pallet Box",
+                  "dimensions": {
+                    "length_cm": 100,
+                    "width_cm": 80,
+                    "height_cm": 80
+                  },
+                  "allow_rotation": true,
+                  "quantity": 1
+                },
+                "order": 4,
+                "layer": 1,
+                "position_cm": {
+                  "x": 120,
+                  "y": 0,
+                  "z": 0
+                }
+              }
+            ]
+          },
+          "response_201": {
+            "success": true,
+            "message": "Hasil prediksi berhasil disimpan",
+            "data": {
+              "id": "01a1cdc5-7649-70a0-8855-425eb255232f",
+              "mode": "hardcoded-demo",
+              "created_at": "2026-11-12T03:20:32+00:00",
+              "prediction": {
+                "mode": "hardcoded-demo",
+                "spk_number": "SPK-2026-10-001",
+                "container": {
+                  "fleet_id": "FLEET-001",
+                  "name": "Pickup Gran Max Standard",
+                  "dimensions": {
+                    "length_cm": 200,
+                    "width_cm": 130,
+                    "height_cm": 120
+                  },
+                  "volume_m3": 3.12
+                },
+                "placements": [
+                  {
+                    "box": {
+                      "box_id": "BOX-SD-001",
+                      "name": "Kardus Kecil",
+                      "dimensions": {
+                        "length_cm": 40,
+                        "width_cm": 30,
+                        "height_cm": 25
+                      },
+                      "allow_rotation": true,
+                      "quantity": 1
+                    },
+                    "order": 1,
+                    "layer": 1,
+                    "position_cm": {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    }
+                  },
+                  {
+                    "box": {
+                      "box_id": "BOX-SD-002",
+                      "name": "Kardus Sedang",
+                      "dimensions": {
+                        "length_cm": 60,
+                        "width_cm": 40,
+                        "height_cm": 40
+                      },
+                      "allow_rotation": true,
+                      "quantity": 1
+                    },
+                    "order": 2,
+                    "layer": 1,
+                    "position_cm": {
+                      "x": 40,
+                      "y": 0,
+                      "z": 0
+                    }
+                  },
+                  {
+                    "box": {
+                      "box_id": "BOX-SD-003",
+                      "name": "Kardus Besar",
+                      "dimensions": {
+                        "length_cm": 80,
+                        "width_cm": 60,
+                        "height_cm": 50
+                      },
+                      "allow_rotation": true,
+                      "quantity": 1
+                    },
+                    "order": 3,
+                    "layer": 1,
+                    "position_cm": {
+                      "x": 80,
+                      "y": 0,
+                      "z": 0
+                    }
+                  },
+                  {
+                    "box": {
+                      "box_id": "BOX-SD-004",
+                      "name": "Pallet Box",
+                      "dimensions": {
+                        "length_cm": 100,
+                        "width_cm": 80,
+                        "height_cm": 80
+                      },
+                      "allow_rotation": true,
+                      "quantity": 1
+                    },
+                    "order": 4,
+                    "layer": 1,
+                    "position_cm": {
+                      "x": 120,
+                      "y": 0,
+                      "z": 0
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "response_401": {
+            "message": "Unauthenticated."
+          },
+          "notes": "Disimpan sebagai JSONB (mode default 'hardcoded-demo')."
+        },
+        {
+          "method": "GET",
+          "path": "/fleet-profiler/profiles/{id}/predictions/latest",
+          "response_200": {
+            "success": true,
+            "message": "Prediksi terbaru berhasil diambil",
+            "data": {
+              "id": "01a1cdc5-7649-70a0-8855-425eb255232f",
+              "mode": "hardcoded-demo",
+              "created_at": "2026-11-12T03:20:32+00:00",
+              "prediction": {
+                "mode": "hardcoded-demo",
+                "spk_number": "SPK-2026-10-001",
+                "container": {
+                  "fleet_id": "FLEET-001",
+                  "name": "Pickup Gran Max Standard",
+                  "dimensions": {
+                    "length_cm": 200,
+                    "width_cm": 130,
+                    "height_cm": 120
+                  },
+                  "volume_m3": 3.12
+                },
+                "placements": [
+                  {
+                    "box": {
+                      "box_id": "BOX-SD-001",
+                      "name": "Kardus Kecil",
+                      "dimensions": {
+                        "length_cm": 40,
+                        "width_cm": 30,
+                        "height_cm": 25
+                      },
+                      "allow_rotation": true,
+                      "quantity": 1
+                    },
+                    "order": 1,
+                    "layer": 1,
+                    "position_cm": {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    }
+                  },
+                  {
+                    "box": {
+                      "box_id": "BOX-SD-002",
+                      "name": "Kardus Sedang",
+                      "dimensions": {
+                        "length_cm": 60,
+                        "width_cm": 40,
+                        "height_cm": 40
+                      },
+                      "allow_rotation": true,
+                      "quantity": 1
+                    },
+                    "order": 2,
+                    "layer": 1,
+                    "position_cm": {
+                      "x": 40,
+                      "y": 0,
+                      "z": 0
+                    }
+                  },
+                  {
+                    "box": {
+                      "box_id": "BOX-SD-003",
+                      "name": "Kardus Besar",
+                      "dimensions": {
+                        "length_cm": 80,
+                        "width_cm": 60,
+                        "height_cm": 50
+                      },
+                      "allow_rotation": true,
+                      "quantity": 1
+                    },
+                    "order": 3,
+                    "layer": 1,
+                    "position_cm": {
+                      "x": 80,
+                      "y": 0,
+                      "z": 0
+                    }
+                  },
+                  {
+                    "box": {
+                      "box_id": "BOX-SD-004",
+                      "name": "Pallet Box",
+                      "dimensions": {
+                        "length_cm": 100,
+                        "width_cm": 80,
+                        "height_cm": 80
+                      },
+                      "allow_rotation": true,
+                      "quantity": 1
+                    },
+                    "order": 4,
+                    "layer": 1,
+                    "position_cm": {
+                      "x": 120,
+                      "y": 0,
+                      "z": 0
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "response_401": {
+            "message": "Unauthenticated."
+          },
+          "notes": "data=null bila belum ada prediksi."
+        },
+        {
+          "method": "GET",
+          "path": "/fleet-profiler/deliveries",
+          "query": {
+            "search": "DEL"
+          },
+          "response_200": {
+            "success": true,
+            "message": "Daftar sales delivery berhasil diambil",
+            "data": [
+              {
+                "id": "9f1c2a3b-0000-4000-8000-0000000000dd",
+                "delivery_number": "DEL-2026-001",
+                "delivery_date": "2026-11-10",
+                "status": 1,
+                "customer": "PT Maju",
+                "items_count": 2,
+                "total_qty": 7,
+                "ready": true
+              }
+            ],
+            "meta": {
+              "total": 1
+            }
+          },
+          "response_401": {
+            "message": "Unauthenticated."
+          },
+          "notes": "Daftar Sales Delivery untuk dipilih frontend. 'ready'=true bila semua produk punya dimensi. ?search= filter delivery_number."
+        },
+        {
+          "method": "POST",
+          "path": "/fleet-profiler/profiles/from-delivery",
+          "request": {
+            "sales_delivery_id": "9f1c2a3b-0000-4000-8000-0000000000dd",
+            "container_id": "FLEET-001"
+          },
+          "response_201": {
+            "success": true,
+            "message": "Profil berhasil dibuat dari sales delivery",
+            "data": {
+              "id": "01a1cdc5-762c-72dc-a01a-ee550d506a28",
+              "spk_number": "SPK-2026-10-001",
+              "container": {
+                "fleet_id": "FLEET-001",
+                "name": "Pickup Gran Max Standard",
+                "dimensions": {
+                  "length_cm": 200,
+                  "width_cm": 130,
+                  "height_cm": 120
+                },
+                "volume_m3": 3.12
+              },
+              "items": [
+                {
+                  "box_id": "BOX-SD-001",
+                  "name": "Kardus Kecil",
+                  "dimensions": {
+                    "length_cm": 40,
+                    "width_cm": 30,
+                    "height_cm": 25
+                  },
+                  "allow_rotation": true,
+                  "quantity": 1
+                },
+                {
+                  "box_id": "BOX-SD-002",
+                  "name": "Kardus Sedang",
+                  "dimensions": {
+                    "length_cm": 60,
+                    "width_cm": 40,
+                    "height_cm": 40
+                  },
+                  "allow_rotation": true,
+                  "quantity": 1
+                },
+                {
+                  "box_id": "BOX-SD-003",
+                  "name": "Kardus Besar",
+                  "dimensions": {
+                    "length_cm": 80,
+                    "width_cm": 60,
+                    "height_cm": 50
+                  },
+                  "allow_rotation": true,
+                  "quantity": 1
+                },
+                {
+                  "box_id": "BOX-SD-004",
+                  "name": "Pallet Box",
+                  "dimensions": {
+                    "length_cm": 100,
+                    "width_cm": 80,
+                    "height_cm": 80
+                  },
+                  "allow_rotation": true,
+                  "quantity": 1
+                }
+              ]
+            }
+          },
+          "response_401": {
+            "message": "Unauthenticated."
+          },
+          "response_422": {
+            "message": "The given data was invalid.",
+            "errors": {
+              "sales_delivery_id": [
+                "The selected sales delivery id is invalid."
+              ]
+            }
+          },
+          "alt_response_422": {
+            "success": false,
+            "message": "Beberapa produk belum memiliki dimensi. Lengkapi dimensi produk di master data terlebih dahulu.",
+            "errors": {
+              "products": [
+                "Kardus Standar"
+              ]
+            }
+          },
+          "notes": "Auto-generate profile_boxes dari Sales Delivery: 1 box per baris produk, quantity=qty_delivered, box_id='BOX-'+8char product id, spk_number default=delivery_number (bisa dioverride via field spk_number). Butuh kolom length_cm/width_cm/height_cm terisi di master produk."
+        },
+        {
+          "method": "POST",
+          "path": "/fleet-profiler/profiles/{id}/predictions/compute",
+          "request": {
+            "generations": 50,
+            "population_size": 40,
+            "seed": 42,
+            "max_seconds": 30
+          },
+          "response_201": {
+            "success": true,
+            "message": "Optimasi muatan berhasil dihitung",
+            "data": {
+              "id": "01a1cdc5-7649-70a0-8855-425eb255232f",
+              "mode": "ga-blf",
+              "created_at": "2026-11-12T04:50:00+00:00",
+              "prediction": {
+                "mode": "ga-blf",
+                "spk_number": "SPK-2026-10-001",
+                "container": {
+                  "fleet_id": "FLEET-001",
+                  "name": "Pickup Gran Max Standard",
+                  "dimensions": {
+                    "length_cm": 200,
+                    "width_cm": 130,
+                    "height_cm": 120
+                  },
+                  "volume_m3": 3.12
+                },
+                "placements": [
+                  {
+                    "box": {
+                      "box_id": "BOX-SD-001",
+                      "name": "Kardus Kecil",
+                      "dimensions": {
+                        "length_cm": 40,
+                        "width_cm": 30,
+                        "height_cm": 25
+                      },
+                      "allow_rotation": true,
+                      "quantity": 1
+                    },
+                    "order": 1,
+                    "layer": 1,
+                    "position_cm": {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    },
+                    "dimensions_used_cm": {
+                      "length_cm": 40,
+                      "width_cm": 30,
+                      "height_cm": 25
+                    }
+                  }
+                ],
+                "metrics": {
+                  "volume_utilization": 0.3224,
+                  "fitness_score": 0.322436,
+                  "generation_count": 15,
+                  "convergence_ms": 29.76,
+                  "container_volume_m3": 3.12,
+                  "placed_units": 4,
+                  "unplaced_units": 0,
+                  "total_units": 4,
+                  "volume_fill_rate": 1.0
+                },
+                "unplaced_unit_indices": []
+              }
+            }
+          },
+          "response_401": {
+            "message": "Unauthenticated."
+          },
+          "response_422": {
+            "success": false,
+            "message": "Profile tidak memiliki box/item untuk dihitung."
+          },
+          "response_503": {
+            "success": false,
+            "message": "Optimizer service tidak dapat dihubungi: ..."
+          },
+          "notes": "Menjalankan GA+BLF via service Python (optimizer/, default http://127.0.0.1:8001, env FLEET_OPTIMIZER_URL). Opsional: generations(1-500), population_size(4-200), seed, max_seconds(<=300). Menyimpan prediction mode='ga-blf' dengan payload.metrics: volume_utilization, fitness_score, generation_count, convergence_ms, container_volume_m3, placed/unplaced/total_units, volume_fill_rate."
+        }
+      ],
+      "rbac": {
+        "roles": [
+          "owner",
+          "sales",
+          "warehouse"
+        ],
+        "note": "Role 'admin' diperlakukan sebagai 'owner' (full access). Data fleet profiler SHARED per perusahaan — tidak di-scope per user; kolom user_id hanya audit (created_by).",
+        "matrix": {
+          "read (GET fleets/profiles/workspace/deliveries/predictions)": "owner, admin, sales, warehouse",
+          "write (POST/PUT/DELETE fleets, profiles, workspace, import, POST predictions manual)": "owner, admin",
+          "compute (POST predictions/compute)": "owner, admin, warehouse"
+        },
+        "response_403": {
+          "success": false,
+          "message": "Akses ditolak. Role Anda tidak memiliki izin untuk resource ini."
+        }
+      }
     }
   ]
 }

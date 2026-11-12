@@ -1,6 +1,6 @@
 import { lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
-import { AuthProvider, LoginPage, ProtectedRoute } from './features/auth';
+import { AuthProvider, LoginPage, ProtectedRoute, RequireModule, RequireModuleWrite } from './features/auth';
 import { DashboardPage } from './features/dashboard/DashboardPage';
 import { SalesOrdersPage } from './features/sales/sales-order/views/SalesOrderPage';
 import { CreateSalesOrderPage } from './features/sales/sales-order/create/CreateSalesOrderPage';
@@ -86,23 +86,25 @@ function App() {
             <Route index element={<Navigate to="/dashboard" replace />} />
             <Route path="dashboard" element={<DashboardPage />} />
 
-            {/* Sales */}
-            <Route path="sales/sales-quotations" element={<SalesQuotationsPage />} />
-            <Route path="sales/sales-quotations/create" element={<CreateSalesQuotationPage />} />
-            <Route path="sales/sales-quotations/:id" element={<SalesQuotationDetailPage />} />
-            <Route path="sales/sales-quotations/:id/edit" element={<SalesQuotationDetailPage edit />} />
-            <Route path="sales/sales-orders" element={<SalesOrdersPage />} />
-            <Route path="sales/sales-orders/create" element={<CreateSalesOrderPage />} />
-            <Route path="sales/sales-orders/:salesOrderId" element={<DetailsSalesOrderPage />} />
-            <Route path="sales/sales-orders/:salesOrderId/edit" element={<EditSalesOrderPage />} />
-            <Route path="sales/sales-deliveries/create" element={<CreateSalesDeliveryPage />} />
-            <Route path="sales/sales-deliveries" element={<SalesDeliveriesPage />} />
-            <Route path="sales/sales-deliveries/:id" element={<DetailsSalesDeliveryPage />} />
-            <Route path="sales/sales-deliveries/:id/edit" element={<EditSalesDeliveryPage />} />
-            <Route path="sales/sales-invoices" element={<SalesInvoicesPage />} />
-            <Route path="sales/sales-invoices/create" element={<CreateSalesInvoicePage />} />
-            <Route path="sales/sales-invoices/:invoiceId" element={<DetailsSalesInvoicePage />} />
-            <Route path="sales/sales-invoices/:invoiceId/edit" element={<EditSalesInvoicePage />} />
+            {/* Sales — owner & sales */}
+            <Route element={<RequireModule module="sales" />}>
+              <Route path="sales/sales-quotations" element={<SalesQuotationsPage />} />
+              <Route path="sales/sales-quotations/create" element={<CreateSalesQuotationPage />} />
+              <Route path="sales/sales-quotations/:id" element={<SalesQuotationDetailPage />} />
+              <Route path="sales/sales-quotations/:id/edit" element={<SalesQuotationDetailPage edit />} />
+              <Route path="sales/sales-orders" element={<SalesOrdersPage />} />
+              <Route path="sales/sales-orders/create" element={<CreateSalesOrderPage />} />
+              <Route path="sales/sales-orders/:salesOrderId" element={<DetailsSalesOrderPage />} />
+              <Route path="sales/sales-orders/:salesOrderId/edit" element={<EditSalesOrderPage />} />
+              <Route path="sales/sales-deliveries/create" element={<CreateSalesDeliveryPage />} />
+              <Route path="sales/sales-deliveries" element={<SalesDeliveriesPage />} />
+              <Route path="sales/sales-deliveries/:id" element={<DetailsSalesDeliveryPage />} />
+              <Route path="sales/sales-deliveries/:id/edit" element={<EditSalesDeliveryPage />} />
+              <Route path="sales/sales-invoices" element={<SalesInvoicesPage />} />
+              <Route path="sales/sales-invoices/create" element={<CreateSalesInvoicePage />} />
+              <Route path="sales/sales-invoices/:invoiceId" element={<DetailsSalesInvoicePage />} />
+              <Route path="sales/sales-invoices/:invoiceId/edit" element={<EditSalesInvoicePage />} />
+            </Route>
 
             {/* Redirect legacy Purchase URLs */}
             <Route path="purchase" element={<Navigate to="/inventory/purchase-orders" replace />} />
@@ -110,70 +112,94 @@ function App() {
             <Route path="purchase/good-receipts/*" element={<Navigate to="/inventory/good-receipts" replace />} />
             <Route path="purchase/vendor-payments/*" element={<Navigate to="/finance/vendor-payments" replace />} />
 
-            <Route path="banking" element={<BankingPage />} />
+            {/* Banking — owner only (finance) */}
+            <Route element={<RequireModule module="finance" />}>
+              <Route path="banking" element={<BankingPage />} />
+            </Route>
 
-            {/* R&D */}
-            <Route path="rd" element={<Navigate to="/rd/tech-packs" replace />} />
-            <Route path="rd/tech-packs" element={<TechPacksPage />} />
-            <Route path="rd/tech-packs/create" element={<CreateTechPackPage />} />
-            <Route path="rd/costing" element={<CostingPage />} />
-            <Route path="rd/sample-approval" element={<SampleApprovalPage />} />
+            {/* R&D — owner only */}
+            <Route element={<RequireModule module="rd" />}>
+              <Route path="rd" element={<Navigate to="/rd/tech-packs" replace />} />
+              <Route path="rd/tech-packs" element={<TechPacksPage />} />
+              <Route path="rd/tech-packs/create" element={<CreateTechPackPage />} />
+              <Route path="rd/costing" element={<CostingPage />} />
+              <Route path="rd/sample-approval" element={<SampleApprovalPage />} />
+            </Route>
 
-            {/* Production & Material */}
-            <Route path="production" element={<Navigate to="/production/work-orders" replace />} />
-            <Route path="production/work-orders" element={<WorkOrdersPage />} />
-            <Route path="production/tracking" element={<TrackingPage />} />
-            <Route path="production/material-checklist" element={<MaterialChecklistPage />} />
-            <Route path="production/good-receipts" element={<ProductionGoodReceiptsPage />} />
-            <Route path="production/good-receipts/create" element={<CreateProductionGoodReceiptPage />} />
-            <Route path="production/finished-goods-receipts" element={<FinishedGoodsReceiptsPage />} />
-            <Route path="production/finished-goods-receipts/:id" element={<FinishedGoodsReceiptDetailPage />} />
+            {/* Production & Material — owner only */}
+            <Route element={<RequireModule module="production" />}>
+              <Route path="production" element={<Navigate to="/production/work-orders" replace />} />
+              <Route path="production/work-orders" element={<WorkOrdersPage />} />
+              <Route path="production/tracking" element={<TrackingPage />} />
+              <Route path="production/material-checklist" element={<MaterialChecklistPage />} />
+            </Route>
 
-            {/* Finance */}
-            <Route path="finance" element={<Navigate to="/finance/customer-payments" replace />} />
-            <Route path="finance/customer-payments" element={<CustomerPaymentsPage />} />
-            <Route path="finance/customer-payments/create" element={<CreateCustomerPaymentPage />} />
-            <Route path="finance/vendor-payments" element={<VendorPaymentPage />} />
-            <Route path="finance/vendor-payments/create" element={<VendorPaymentCreatePage />} />
-            <Route path="finance/vendor-payments/:vendorPaymentId" element={<VendorPaymentDetailPage />} />
-            <Route path="finance/vendor-payments/:vendorPaymentId/edit" element={<VendorPaymentEditPage />} />
-            <Route path="finance/accounts" element={<FinanceAccountsPage />} />
+            {/* Production Receipts — owner & warehouse (full CRUD) */}
+            <Route element={<RequireModule module="production-receipts" />}>
+              <Route path="production/good-receipts" element={<ProductionGoodReceiptsPage />} />
+              <Route path="production/good-receipts/create" element={<CreateProductionGoodReceiptPage />} />
+              <Route path="production/finished-goods-receipts" element={<FinishedGoodsReceiptsPage />} />
+              <Route path="production/finished-goods-receipts/:id" element={<FinishedGoodsReceiptDetailPage />} />
+              <Route path="inventory/good-receipts" element={<GoodReceiptsPage />} />
+              <Route path="inventory/good-receipts/create" element={<CreateGoodReceiptPage />} />
+              <Route path="inventory/good-receipts/:goodReceiptId" element={<DetailsGoodReceiptPage />} />
+              <Route path="inventory/good-receipts/:goodReceiptId/edit" element={<EditGoodReceiptPage />} />
+            </Route>
 
-            {/* Masterdata */}
-            <Route path="categories" element={<Navigate to="/masterdata/categories" replace />} />
-            <Route path="masterdata" element={<Navigate to="/masterdata/categories" replace />} />
-            <Route path="masterdata/categories" element={<MasterdataPage />} />
-            <Route path="masterdata/units" element={<UnitsPage />} />
-            <Route path="masterdata/products" element={<ProductsPage />} />
-            <Route path="masterdata/vendors" element={<VendorsPage />} />
-            <Route path="masterdata/customers" element={<CustomersPage />} />
-            <Route path="masterdata/accounts" element={<AccountsPage />} />
-            <Route path="masterdata/pricelists" element={<PricelistsPage />} />
-            <Route path="masterdata/pricelists/create" element={<CreatePricelistPage />} />
-            <Route path="masterdata/warehouses" element={<WarehousesPage />} />
-            <Route path="masterdata/warehouses/create" element={<CreateWarehousesPage />} />
-            <Route path="masterdata/size-charts" element={<SizeChartsPage />} />
-            <Route path="items/create" element={<CreateItemsPage />} />
+            {/* Finance — owner only */}
+            <Route element={<RequireModule module="finance" />}>
+              <Route path="finance" element={<Navigate to="/finance/customer-payments" replace />} />
+              <Route path="finance/customer-payments" element={<CustomerPaymentsPage />} />
+              <Route path="finance/customer-payments/create" element={<CreateCustomerPaymentPage />} />
+              <Route path="finance/vendor-payments" element={<VendorPaymentPage />} />
+              <Route path="finance/vendor-payments/create" element={<VendorPaymentCreatePage />} />
+              <Route path="finance/vendor-payments/:vendorPaymentId" element={<VendorPaymentDetailPage />} />
+              <Route path="finance/vendor-payments/:vendorPaymentId/edit" element={<VendorPaymentEditPage />} />
+              <Route path="finance/accounts" element={<FinanceAccountsPage />} />
+            </Route>
 
-            {/* Inventory & Procurement */}
-            <Route path="inventory" element={<InventoryPage />} />
-            <Route path="inventory/stock-balance" element={<StockBalancePage />} />
-            <Route path="inventory/stock-movements" element={<StockMovementsPage />} />
-            <Route path="inventory/stock-movements/create" element={<CreateStockMovementPage />} />
-            <Route path="inventory/stock-movements/:id" element={<DetailsStockMovementPage />} />
-            <Route path="inventory/stock-movements/:id/edit" element={<EditStockMovementPage />} />
-            <Route path="inventory/stock-opnames" element={<StockOpnamesPage />} />
-            <Route path="inventory/stock-opnames/create" element={<CreateStockOpnamePage />} />
-            <Route path="inventory/stock-opnames/:id" element={<DetailsStockOpnamePage />} />
-            <Route path="inventory/stock-opnames/:id/edit" element={<EditStockOpnamePage />} />
-            <Route path="inventory/purchase-orders" element={<PurchaseOrdersPage />} />
-            <Route path="inventory/purchase-orders/create" element={<CreatePurchaseOrderPage />} />
-            <Route path="inventory/purchase-orders/:purchaseOrderId" element={<DetailsPurchaseOrderPage />} />
-            <Route path="inventory/purchase-orders/:purchaseOrderId/edit" element={<EditPurchaseOrderPage />} />
-            <Route path="inventory/good-receipts" element={<GoodReceiptsPage />} />
-            <Route path="inventory/good-receipts/create" element={<CreateGoodReceiptPage />} />
-            <Route path="inventory/good-receipts/:goodReceiptId" element={<DetailsGoodReceiptPage />} />
-            <Route path="inventory/good-receipts/:goodReceiptId/edit" element={<EditGoodReceiptPage />} />
+            {/* Masterdata — semua role, write hanya owner */}
+            <Route element={<RequireModule module="masterdata" />}>
+              <Route path="categories" element={<Navigate to="/masterdata/categories" replace />} />
+              <Route path="masterdata" element={<Navigate to="/masterdata/categories" replace />} />
+              <Route path="masterdata/categories" element={<MasterdataPage />} />
+              <Route path="masterdata/units" element={<UnitsPage />} />
+              <Route path="masterdata/products" element={<ProductsPage />} />
+              <Route path="masterdata/vendors" element={<VendorsPage />} />
+              <Route path="masterdata/customers" element={<CustomersPage />} />
+              <Route path="masterdata/accounts" element={<AccountsPage />} />
+              <Route path="masterdata/pricelists" element={<PricelistsPage />} />
+              <Route path="masterdata/warehouses" element={<WarehousesPage />} />
+              <Route path="masterdata/size-charts" element={<SizeChartsPage />} />
+            </Route>
+            <Route element={<RequireModuleWrite module="masterdata" />}>
+              <Route path="masterdata/pricelists/create" element={<CreatePricelistPage />} />
+              <Route path="masterdata/warehouses/create" element={<CreateWarehousesPage />} />
+              <Route path="items/create" element={<CreateItemsPage />} />
+            </Route>
+
+            {/* Inventory — owner & warehouse (stock saja); PO/GR masuk modul production */}
+            <Route element={<RequireModule module="inventory" />}>
+              <Route path="inventory" element={<InventoryPage />} />
+              <Route path="inventory/stock-balance" element={<StockBalancePage />} />
+              <Route path="inventory/stock-movements" element={<StockMovementsPage />} />
+              <Route path="inventory/stock-movements/create" element={<CreateStockMovementPage />} />
+              <Route path="inventory/stock-movements/:id" element={<DetailsStockMovementPage />} />
+              <Route path="inventory/stock-movements/:id/edit" element={<EditStockMovementPage />} />
+              <Route path="inventory/stock-opnames" element={<StockOpnamesPage />} />
+              <Route path="inventory/stock-opnames/create" element={<CreateStockOpnamePage />} />
+              <Route path="inventory/stock-opnames/:id" element={<DetailsStockOpnamePage />} />
+              <Route path="inventory/stock-opnames/:id/edit" element={<EditStockOpnamePage />} />
+            </Route>
+            {/* Purchase Orders — owner full, warehouse read-only */}
+            <Route element={<RequireModule module="purchase-orders" />}>
+              <Route path="inventory/purchase-orders" element={<PurchaseOrdersPage />} />
+              <Route path="inventory/purchase-orders/:purchaseOrderId" element={<DetailsPurchaseOrderPage />} />
+            </Route>
+            <Route element={<RequireModuleWrite module="purchase-orders" />}>
+              <Route path="inventory/purchase-orders/create" element={<CreatePurchaseOrderPage />} />
+              <Route path="inventory/purchase-orders/:purchaseOrderId/edit" element={<EditPurchaseOrderPage />} />
+            </Route>
           </Route>
         </Routes>
       </AuthProvider>

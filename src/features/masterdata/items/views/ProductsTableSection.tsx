@@ -29,9 +29,11 @@ import { useMasterdataListFilters } from '../../hooks/useMasterdataListFilters';
 import { masterdataExportService } from '../../services/masterdataExportService';
 import type { Product } from '../types/product.types';
 import { Plus } from 'lucide-react';
+import { useCanWriteModule } from '../../../auth/rbac';
 
 export function ProductsTableSection() {
   const navigate = useNavigate();
+  const canWrite = useCanWriteModule('masterdata');
   const { page, perPage, uiFilters, queryFilters, setPage, updateFilters, resetFilters } = useMasterdataListFilters();
   const [updatingProductId] = useState<string | number | null>(null);
   const [deletingProductId, setDeletingProductId] = useState<string | number | null>(null);
@@ -114,19 +116,23 @@ export function ProductsTableSection() {
               </CardDescription>
             </div>
             <div className="flex items-center gap-2">
-              <ExportButton
-                onExport={() => masterdataExportService.exportMasterdata('products', { q: uiFilters.q })}
-                filename={`products-${new Date().toISOString().split('T')[0]}.xlsx`}
-                disabled={isLoading || isFetching}
-                size="sm"
-                label="Export Excel"
-              />
-              <Button asChild type="button" size="sm" className="gap-1.5">
-                <Link to="/items/create">
-                  <Plus className="h-4 w-4" />
-                  Tambah
-                </Link>
-              </Button>
+              {canWrite && (
+                <>
+                  <ExportButton
+                    onExport={() => masterdataExportService.exportMasterdata('products', { q: uiFilters.q })}
+                    filename={`products-${new Date().toISOString().split('T')[0]}.xlsx`}
+                    disabled={isLoading || isFetching}
+                    size="sm"
+                    label="Export Excel"
+                  />
+                  <Button asChild type="button" size="sm" className="gap-1.5">
+                    <Link to="/items/create">
+                      <Plus className="h-4 w-4" />
+                      Tambah
+                    </Link>
+                  </Button>
+                </>
+              )}
             </div>
           </div>
       </CardHeader>
@@ -145,8 +151,8 @@ export function ProductsTableSection() {
             isLoading={isLoading}
             isError={isError}
             rowStartNumber={meta?.from ?? 1}
-            onEditProduct={handleEditProduct}
-            onDeleteProduct={handleDeleteProduct}
+            onEditProduct={canWrite ? handleEditProduct : undefined}
+            onDeleteProduct={canWrite ? handleDeleteProduct : undefined}
             updatingProductId={updatingProductId}
             deletingProductId={deletingProductId}
           />

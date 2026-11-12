@@ -33,6 +33,7 @@ import { Avatar, AvatarFallback } from '../components/ui/avatar';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
 import { AuthContext } from '../features/auth/components/AuthContext';
+import { canAccessModule, canWriteModule, effectiveRole } from '../features/auth/rbac';
 import { cn } from '../lib/utils';
 
 const navigationItems = [
@@ -178,6 +179,17 @@ export function AdminLayout() {
     throw new Error('AdminLayout must be used within AuthProvider');
   }
   const { user, logout } = authContext;
+  const role = effectiveRole(user?.role);
+  const canSeeSales = canAccessModule(role, 'sales');
+  const canSeeInventory = canAccessModule(role, 'inventory');
+  const canSeeProduction = canAccessModule(role, 'production') || canAccessModule(role, 'production-receipts') || canAccessModule(role, 'purchase-orders');
+  const warehouseProductionItems = productionItems.filter((item) =>
+    ['/inventory/purchase-orders', '/production/good-receipts', '/production/finished-goods-receipts'].includes(item.to)
+  );
+  const visibleProductionItems = role === 'owner' ? productionItems : warehouseProductionItems;
+  const canSeeMasterdataWrite = canWriteModule(role, 'masterdata');
+  const masterdataReadOnly = !canSeeMasterdataWrite && (pathname.startsWith('/masterdata') || pathname.startsWith('/items'));
+  const visibleNavigationItems = navigationItems;
   const firstName = (user?.email ?? 'admin').split('@')[0];
 
   const handleLogout = async () => {
@@ -243,7 +255,7 @@ export function AdminLayout() {
               isSidebarCollapsed ? 'mt-6 flex w-full flex-col items-center space-y-2.5' : 'mt-8 space-y-2'
             )}
           >
-            {navigationItems.map(({ label, to, icon: Icon, description }) => (
+            {visibleNavigationItems.map(({ label, to, icon: Icon, description }) => (
               <NavLink
                 key={to}
                 to={to}
@@ -275,6 +287,7 @@ export function AdminLayout() {
               </NavLink>
             ))}
 
+            {role === 'owner' && (
             <SidebarSection
               title="R&D"
               icon={FlaskConical}
@@ -284,7 +297,9 @@ export function AdminLayout() {
               isCollapsed={isSidebarCollapsed}
               onNavigate={() => setIsSidebarOpen(false)}
             />
+            )}
 
+            {canSeeSales && (
             <SidebarSection
               title="Sales"
               icon={Receipt}
@@ -294,17 +309,21 @@ export function AdminLayout() {
               isCollapsed={isSidebarCollapsed}
               onNavigate={() => setIsSidebarOpen(false)}
             />
+            )}
 
+            {canSeeProduction && (
             <SidebarSection
               title="Production"
               icon={Layers}
-              items={productionItems}
+              items={visibleProductionItems}
               isOpen={isProductionOpen}
               setIsOpen={setIsProductionOpen}
               isCollapsed={isSidebarCollapsed}
               onNavigate={() => setIsSidebarOpen(false)}
             />
+            )}
 
+            {canSeeInventory && (
             <SidebarSection
               title="Inventory"
               icon={Package}
@@ -314,7 +333,9 @@ export function AdminLayout() {
               isCollapsed={isSidebarCollapsed}
               onNavigate={() => setIsSidebarOpen(false)}
             />
+            )}
 
+            {role === 'owner' && (
             <SidebarSection
               title="Finance"
               icon={Wallet}
@@ -324,6 +345,7 @@ export function AdminLayout() {
               isCollapsed={isSidebarCollapsed}
               onNavigate={() => setIsSidebarOpen(false)}
             />
+            )}
 
             <SidebarSection
               title="Masterdata"
@@ -363,6 +385,7 @@ export function AdminLayout() {
                 <div className="min-w-0 flex-1 sm:max-w-48">
                   <p className="truncate text-sm font-semibold capitalize text-text-h">{firstName}</p>
                   <p className="truncate text-xs text-text">{user?.email}</p>
+                  <p className="truncate text-[11px] font-medium uppercase tracking-wide text-accent">{role}</p>
                 </div>
                 <Button variant="destructive" size="sm" onClick={handleLogout}>
                   Logout
@@ -372,6 +395,12 @@ export function AdminLayout() {
           </header>
 
           <main className="min-w-0 flex-1">
+            {masterdataReadOnly && (
+              <div className="mb-4 flex items-center gap-3 rounded-2xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-200">
+                <span className="rounded-md border border-amber-400/40 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide">Mode lihat saja</span>
+                <span>Anda login sebagai {role === 'sales' ? 'Staf Sales' : 'Staf Gudang'} — Master Data hanya dapat dilihat, tidak dapat diubah.</span>
+              </div>
+            )}
             <Outlet />
           </main>
         </div>
