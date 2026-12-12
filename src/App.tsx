@@ -67,6 +67,7 @@ import { SalesQuotationsPage, CreateSalesQuotationPage, SalesQuotationDetailPage
 import './App.css';
 
 const FleetProfilerPage = lazy(() => import('./features/fleet-profiler/FleetProfilerPage').then((module) => ({ default: module.FleetProfilerPage })));
+const ClusteringPage = lazy(() => import('./features/clustering/ClusteringPage').then((module) => ({ default: module.ClusteringPage })));
 
 function App() {
   return (
@@ -85,6 +86,20 @@ function App() {
           >
             <Route index element={<Navigate to="/dashboard" replace />} />
             <Route path="dashboard" element={<DashboardPage />} />
+            <Route
+              path="clustering"
+              element={
+                <Suspense
+                  fallback={
+                    <div className="grid min-h-[60vh] place-items-center text-sm text-text">
+                      Memuat analitik K-Means Clustering...
+                    </div>
+                  }
+                >
+                  <ClusteringPage />
+                </Suspense>
+              }
+            />
 
             {/* Sales — owner & sales */}
             <Route element={<RequireModule module="sales" />}>

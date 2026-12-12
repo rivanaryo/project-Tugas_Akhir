@@ -27,6 +27,7 @@ import {
   Kanban,
   Banknote,
   Inbox,
+  Network,
 } from 'lucide-react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { Avatar, AvatarFallback } from '../components/ui/avatar';
@@ -38,6 +39,7 @@ import { cn } from '../lib/utils';
 
 const navigationItems = [
   { label: 'Dashboard', to: '/dashboard', icon: LayoutGrid, description: 'Overview & KPI' },
+  { label: 'K-Means Clustering', to: '/clustering', icon: Network, description: 'Analitik Segmentasi' },
   { label: 'Fleet Profiler', to: '/fleet-profiler', icon: Truck, description: 'Standalone Workspace' },
 ];
 
