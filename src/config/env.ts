@@ -5,7 +5,11 @@ const envSchema = z.object({
     .string()
     .trim()
     .min(1, 'VITE_API_BASE_URL is required')
-    .url('VITE_API_BASE_URL must be a valid URL'),
+    .refine(
+      (value) => value.startsWith('/') || z.string().url().safeParse(value).success,
+      'VITE_API_BASE_URL must be a valid URL or an absolute path starting with /'
+    )
+    .default('/api'),
   VITE_AUTH_ME_ENDPOINT: z
     .string()
     .trim()
